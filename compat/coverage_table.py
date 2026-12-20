@@ -45,14 +45,14 @@ def main():
         if kind == "outside":
             by_reason[detail].append(name)
     classes = "| `modelled` | {} |\n| `partly` | {} |\n| `outside` | {} |".format(counts["modelled"], counts["partly"], counts["outside"])
-    replace(REPO / "README.md", r"\| `modelled` \| \d+ \|\n\| `partly` \| \d+ \|\n\| `outside` \| \d+ \|", classes)
+    replace(REPO / "docs/verification.md", r"\| `modelled` \| \d+ \|\n\| `partly` \| \d+ \|\n\| `outside` \| \d+ \|", classes)
     reasons = "| Outside reason | Commands |\n| --- | --- |\n"
     for key, label in REASONS:
         if by_reason.get(key):
             reasons += "| {} | {} |\n".format(label, ", ".join(f"`{name}`" for name in by_reason[key]))
     for key in sorted(set(by_reason) - {key for key, _ in REASONS}):
         reasons += "| {} | {} |\n".format(key, ", ".join(f"`{name}`" for name in by_reason[key]))
-    replace(REPO / "README.md", r"\| Outside reason \| Commands \|\n\| --- \| --- \|\n(?:\|[^\n]*\|\n)+", reasons)
+    replace(REPO / "docs/verification.md", r"\| Outside reason \| Commands \|\n\| --- \| --- \|\n(?:\|[^\n]*\|\n)+", reasons)
     full = "| Command | Class | Detail |\n| --- | --- | --- |\n"
     for name, _, kind, detail in table:
         full += f"| `{name}` | {kind} | {detail} |\n"

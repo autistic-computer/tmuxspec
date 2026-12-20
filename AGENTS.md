@@ -3,14 +3,14 @@
 tmuxspec is a Lean 4 model of the deterministic command surface of tmux 3.8a: tiled layouts, the
 command parser, target resolution, options, the format language, and a server state with its
 commands, queue, events and stores under one interpreter. It carries proofs about the model and
-harnesses that compare it with a real tmux 3.8a. The README says what is claimed, proved and
-checked, and `docs/` has one document per part.
+harnesses that compare it with a real tmux 3.8a. The README gives the overview,
+`docs/verification.md` says what is claimed, proved and checked, and `docs/` has one document per part.
 
 ## Rules
 
 - `sorry`, `axiom`, `native_decide`, `bv_decide` and `unsafe` are banned. `lake build Audit` catches
   the first four through the axioms they bring in; a search of the source covers `unsafe`.
-  A proof that will not go through becomes a weaker theorem, and the README says what it leaves out.
+  A proof that will not go through becomes a weaker theorem, and `docs/verification.md` says what it leaves out.
 - `lake build Audit` checks the claim that declarations named `Tmuxspec.*`, in the modules `Tmuxspec.lean` imports, use only `propext`, `Classical.choice` and `Quot.sound`. Every file under `Tmuxspec/` must be imported there. The executables' `*Main.lean` are outside it; keep them thin.
 - The model does what tmux does, wrong or not. A disagreement with tmux is a model bug to fix, or a
   quirk to record in `compat/quirks.json` with commands that replay.

@@ -1093,7 +1093,7 @@ inputs. Both `run` and `text` check the caller and use that queue. [ExecExe.lean
 
 ### Command coverage
 
-The table lists 10 modelled commands, 67 partly modelled and 15 outside. `python3 compat/coverage_table.py` regenerates it, and the two tables of the README, from the executable.
+The table lists 10 modelled commands, 67 partly modelled and 15 outside. `python3 compat/coverage_table.py` regenerates it, and the two tables in `docs/verification.md`, from the executable.
 In a partly modelled row the detail lists forms outside the recorded
 coverage. `coverage_complete` proves
 that the names equal tmux's parser table in order and each occurs once.

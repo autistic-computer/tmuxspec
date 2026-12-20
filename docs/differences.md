@@ -224,8 +224,8 @@ to turn the summaries into a table. [Table generator](../compat/checks_table.py)
 
 The pin moved from tmux 3.8 (`7f2a35ad`) to 3.8a (`f07aba2f`) on 2026-12-19. The source readings
 under `docs/spec` and the dated runs in the part documents cite 3.8 by file and line, and each
-part document's comparison section keeps its 3.8 runs. The README's checks table holds the runs
-against the current pin. Between the two tags these upstream changes reach code the model
+part document's comparison section keeps its 3.8 runs. The checks table in
+[verification.md](verification.md#checks) holds the runs against the current pin. Between the two tags these upstream changes reach code the model
 restates:
 
 | Upstream commit | Change | Model |
@@ -290,7 +290,7 @@ the harness exit nonzero. [Executable replies](../Tmuxspec/Server/ExecExe.lean)
 
 Each run used the default surface with 100 sequences of up to 60 steps.
 The reason rows give `outside_by_reason`, including rejected candidates and edge probes.
-[Revision and seed details](../README.md#checks)
+[Revision and seed details](verification.md#checks)
 
 | Measure | Seed 1 off | Seed 1 on | Seed 3 off | Seed 3 on |
 | --- | ---: | ---: | ---: | ---: |
@@ -305,7 +305,7 @@ The reason rows give `outside_by_reason`, including rejected candidates and edge
 
 | Category | Reported reason or representative path | What coverage would require |
 | --- | --- | --- |
-| Whole commands outside coverage | `needs a pane's process or screen`, `needs a person at a client`, `needs the shell`, `needs the clock`, `interactive mode` | The corresponding pane process and screen, prompt, shell, clock or interaction model. The table gives the commands in each class. [Coverage table](../README.md#coverage) |
+| Whole commands outside coverage | `needs a pane's process or screen`, `needs a person at a client`, `needs the shell`, `needs the clock`, `interactive mode` | The corresponding pane process and screen, prompt, shell, clock or interaction model. The table gives the commands in each class. [Coverage table](verification.md#coverage) |
 | Command routing and targets | `command implementation`, `missing coverage row`, `command queue`, `nested command argument`, `command outside model: <command>`, `buffer command`, `key command`, `option command`, `environment command`, `interactive command`, `new-session creation`, `attach-session client changes`, `switch-client client changes`, `new-pane floating or modal`, `respawn`, `target resolution`, `target resolver fatal path`, `invalid Find state`, `resolved target lacks required fields`, `target session unavailable`, `resolved key pane`, `resolved paste pane`, `unknown client`, `no such alert pane`, `clientless error callback`, `invalid if-shell arguments` | A route from the parsed command to a modelled implementation: a command list or nested block in one executable step, a command with no coverage row or none in its module, a queued command with no delegate, a prompt command from a caller that is not literal, `if-shell` with fewer than two arguments, an error callback with no client, and the session, pane and client tables' entries for commands another module takes. A target the resolver reports as fatal or that lacks the session or pane the command needs, and a request naming a client or alert pane that is gone, also end here. One that appears in a run needs triage. [Argument preparation](../Tmuxspec/Server/Exec.lean#L686) · [Dispatch](../Tmuxspec/Server/Exec.lean#L488) · [Queue delegate](../Tmuxspec/Server/Queue.lean#L464) · [Target resolution](../Tmuxspec/Server/SessionsCore.lean#L76) |
 | Format evaluation | `display format`, `list format`, `list filter format`, `format expansion`, `format expansion unavailable`, `unspecified time render`, and the command-specific `print format`, `pane title format`, `split size format`, `split title format`, `split directory format`, `mixed tiled split size format`, `move size format`, `floating geometry format`, `floating coordinate format`, `float conversion format`, `kill-pane filter format`, `respawn directory format`, `repeat count format`, `format`, `buffer format expansion`, `option row format expansion`, `scrollbar style expansion`, `automatic rename format expansion`, `hook monitor format expansion`, `hook monitor command expansion`, `wait-for event filter expansion` | Supply the missing format values, sort keys, width and locale data, or support the operation that the specific expansion reached. The command-specific messages name the template that failed: a `-P` print, title, size, directory, floating geometry or offset, filter, repeat count, `list-keys -F`, buffer list, option row, scrollbar style, automatic rename name, hook monitor or event filter. A custom `t/f` overflow has an unspecified upstream result. [Display](../Tmuxspec/Server/Panes.lean#L1432) · [Lists](../Tmuxspec/Server/ExecState.lean#L214) · [Format reasons](formats.md#outside-results) |
 | Display-message command modes | `display-message clock format`, `display-message -I pane input`, `display-message format enumeration`, `display-message format trace`, `terminal status message` | Status messages on a terminal client, stdin to an empty pane, the process and terminal values that `-a` lists and the `-v` expansion trace, or a clock and zone observation and the command's time-enabled scan for the clock path. [Display reply](../Tmuxspec/Server/ExecStores.lean#L133) |

@@ -1,0 +1,53 @@
+split-window -v -t %0 cat -
+split-window -hb -l 4 -t %1 cat -
+split-window -h -l 4 -t %1 cat -
+set-option -w -t @0 pane-scrollbars on
+set-option -w -t @0 pane-scrollbars-style width=3,pad=2
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_active}'
+select-pane -t %1
+select-pane -t %2
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -t %3
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -t %0
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -D -t %0
+display-message -p '#{pane_id}'
+set-option -w -t @0 pane-scrollbars-position left
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_active}'
+select-pane -t %3
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -t %1
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -t %2
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -t %0
+display-message -p -t '{left-of}' 'left-of=#{pane_id}'
+display-message -p -t '{right-of}' 'right-of=#{pane_id}'
+display-message -p -t '{up-of}' 'up-of=#{pane_id}'
+display-message -p -t '{down-of}' 'down-of=#{pane_id}'
+select-pane -D -t %0
+display-message -p '#{pane_id}'
+select-pane -t %2
+select-pane -L -t %2
+display-message -p '#{pane_id}'
+set-option -p -t '{left-of}' @x hit
+show-options -p -t %3 @x

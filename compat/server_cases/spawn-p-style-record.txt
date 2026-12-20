@@ -1,0 +1,6 @@
+set -g @w 2
+set -gw pane-scrollbars-style 'width=#{@w}'
+set -gw pane-scrollbars on
+new-window -d -P -F '#{pane_width}' cat -
+new-pane -d -B none -x 20 -y 8 -X 10 -Y 5 -t %0 -P -F '#{pane_width}' cat -
+new-session -d -s z -x 80 -y 24 -P -F '#{pane_width}' cat -

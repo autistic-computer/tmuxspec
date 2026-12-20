@@ -1,0 +1,29 @@
+split-window -dh -t %0 cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+resize-window -x 2 -t @0
+display-message -p -t @0 '#{window_width}x#{window_height}'
+select-layout -t @0 even-vertical
+display-message -p -t @0 '#{window_width}x#{window_height}'
+new-window -d cat -
+split-window -dh -t @1 cat -
+new-pane -d -t %2 cat -
+resize-window -x 10 -t @1
+set -p -t %2 pane-scrollbars-style width=2,pad=2
+set -p -t %3 pane-scrollbars-style width=2,pad=2
+join-pane -s %4 -t %4
+display-message -p -t @1 '#{window_width} #{pane_id}'
+new-window -d cat -
+split-window -dh -t @2 cat -
+set -p -t %5 pane-scrollbars-style width=5
+set -p -t %6 pane-scrollbars-style width=1
+resize-window -x 3 -t @2
+join-pane -v -s %6 -t %5 ; display-message -p -t @2 'chain:#{window_width} #{pane_id}'
+display-message -p -t @2 'after:#{window_width} #{pane_id}'
+new-window -d cat -
+split-window -dh -t @3 cat -
+set -p -t %7 pane-scrollbars-style width=1
+set -p -t %8 pane-scrollbars-style width=5
+resize-window -x 3 -t @3
+join-pane -v -s %8 -t %7 ; display-message -p -t @3 'rev-chain:#{window_width} #{pane_id}'
+display-message -p -t @3 'rev-after:#{window_width} #{pane_id}'

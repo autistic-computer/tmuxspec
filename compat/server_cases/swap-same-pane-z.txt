@@ -1,0 +1,7 @@
+split-window -dh -t %0 cat -
+new-pane -d -t %0 cat -
+resize-pane -Z -t %0
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+swap-pane -Z -s %0 -t %0
+display-message -p -t %1 '#{pane_left},#{pane_right},#{pane_width}'

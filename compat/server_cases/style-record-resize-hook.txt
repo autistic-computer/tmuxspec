@@ -1,0 +1,8 @@
+split-window -dh -t %0 cat -
+set -g @w 2
+set -gw pane-scrollbars-style 'width=#{@w}'
+set -gw pane-scrollbars on
+split-window -dh -l 10 -t %1 cat -
+set-hook -g pane-resized "set -gaF @log '#{hook_pane}:#{hook_old_width}>#{hook_width} '"
+resize-pane -x 12 -t %2
+show -gv @log

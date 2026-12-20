@@ -1,0 +1,32 @@
+[
+  {
+    "id": "new-window-k-marked-reuse",
+    "cmd": "new-window",
+    "flags": ["k"],
+    "replaces_marked_link": true
+  },
+  {
+    "id": "upstream-tmux-last-session-aba",
+    "remembered_session_gone": true,
+    "omit_dump_vars": ["clients:client_last_session"]
+  },
+  {
+    "id": "upstream-tmux-last-session-aba-switch",
+    "cmd": "switch-client",
+    "flags": ["l"],
+    "remembered_session_gone": true
+  },
+  {
+    "id": "upstream-tmux-marked-winlink-reuse",
+    "marked_winlink_reuse": true,
+    "omit_dump_vars": [
+      "meta:pane_marked_set",
+      "sessions:session_marked",
+      "windows:window_marked_flag",
+      "windows:window_flags",
+      "windows:window_raw_flags",
+      "panes:pane_marked",
+      "panes:pane_marked_set"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+split-window -dh -t %0 cat -
+new-pane -d -t %0 cat -
+resize-pane -Z -t %0
+set-hook -g pane-resized "set-option -gaF @log '#{hook_pane}:#{hook_old_width}>#{hook_width} '"
+split-window -Z -d -v -t %0 cat -
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'
+resize-pane -Z -t %0
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'

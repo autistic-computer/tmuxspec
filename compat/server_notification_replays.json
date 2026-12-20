@@ -1,0 +1,140 @@
+{
+  "1": {
+    "spec": {
+      "recorded": {
+        "prefix": [
+          {"step_index": 0, "category": "wide_floating", "client": "-", "kind": "argv", "argv": ["new-pane", "-d", "-A", "-O", "-X", "50%", "-Y", "20%", "-t", "%0", "cat", "-"]},
+          {"step_index": 1, "category": "wide_zoom", "client": "-", "kind": "argv", "argv": ["resize-pane", "-Z", "-t", "%1"]},
+          {"step_index": 2, "category": "wide_zoom", "client": "-", "kind": "argv", "argv": ["swap-pane", "-Z", "-D", "-s", "%0", "-t", "%0"]}
+        ]
+      }
+    },
+    "setup": {
+      "shell": "/bin/sh",
+      "editor": null,
+      "cwd": "/tmp/tmuxspec-recorded/work",
+      "home": "/tmp/tmuxspec-recorded/home",
+      "cli_env_extra": {},
+      "commands": [
+        {"argv": ["new-session", "-d", "-s", "swap", "-n", "main", "-x", "80", "-y", "24", "cat", "-"]}
+      ],
+      "client_specs": [
+        {"session": "swap", "size": [90, 28]},
+        {"session": "swap", "size": [70, 22], "flags": "no-output,new-layouts"}
+      ]
+    },
+    "clients": [{"id": 0, "name": "client-0"}, {"id": 1, "name": "client-1"}]
+  },
+  "65": {
+    "spec": {
+      "recorded": {
+        "prefix": [
+          {"step_index": 0, "category": "wide_floating", "client": "-", "kind": "argv", "argv": ["new-pane", "-d", "-t", "%0", "cat", "-"]},
+          {"step_index": 1, "category": "wide_hooks_alerts", "client": "-", "kind": "argv", "argv": ["set-hook", "-p", "-t", "%0", "pane-resized", "rename-window -t @0 resized"]},
+          {"step_index": 2, "category": "wide_floating", "client": "-", "kind": "argv", "argv": ["break-pane", "-d", "-s", "%2", "-t", "break:1"]}
+        ]
+      }
+    },
+    "setup": {
+      "shell": "/bin/sh",
+      "editor": null,
+      "cwd": "/tmp/tmuxspec-recorded/work",
+      "home": "/tmp/tmuxspec-recorded/home",
+      "cli_env_extra": {},
+      "commands": [
+        {"argv": ["new-session", "-d", "-s", "break", "-n", "main", "-x", "80", "-y", "24", "cat", "-"]},
+        {"argv": ["new-session", "-d", "-s", "peer", "-n", "main", "-x", "80", "-y", "24", "cat", "-"]}
+      ],
+      "client_specs": [
+        {"session": "break", "size": [80, 24]},
+        {"session": "peer", "size": [80, 24], "flags": "no-output,new-layouts"}
+      ]
+    },
+    "clients": [{"id": 0, "name": "client-0"}, {"id": 1, "name": "client-1"}]
+  },
+  "97": {
+    "spec": {
+      "recorded": {
+        "prefix": [
+          {"step_index": 0, "category": "wide_zoom", "client": "-", "kind": "argv", "argv": ["resize-pane", "-Z", "-t", "%1"]},
+          {"step_index": 1, "category": "wide_zoom", "client": 1, "kind": "text", "text": {"text": "switch-client -Z -c client-1 -t %2"}}
+        ]
+      }
+    },
+    "setup": {
+      "shell": "/bin/sh",
+      "editor": null,
+      "cwd": "/tmp/tmuxspec-recorded/work",
+      "home": "/tmp/tmuxspec-recorded/home",
+      "cli_env_extra": {},
+      "commands": [
+        {"argv": ["new-session", "-d", "-s", "dst", "-n", "current", "-x", "80", "-y", "24", "cat", "-"]},
+        {"argv": ["new-window", "-d", "-t", "dst:1", "-n", "zoom", "cat", "-"]},
+        {"argv": ["split-window", "-d", "-h", "-t", "dst:1", "cat", "-"]},
+        {"argv": ["new-session", "-d", "-s", "src", "-n", "current", "-x", "80", "-y", "24", "cat", "-"]},
+        {"argv": ["set-window-option", "-g", "window-size", "smallest"]}
+      ],
+      "client_specs": [
+        {"session": "dst", "size": [120, 36]},
+        {"session": "src", "size": [70, 22], "flags": "no-output,new-layouts"}
+      ]
+    },
+    "clients": [{"id": 0, "name": "client-0"}, {"id": 1, "name": "client-1"}]
+  },
+  "120": {
+    "spec": {
+      "recorded": {
+        "prefix": [
+          {"step_index": 0, "category": "corpus", "client": 0, "kind": "text", "text": {"text": "set-option -t other detach-on-destroy previous ; set-option -t spare detach-on-destroy no-detached"}},
+          {"step_index": 1, "category": "corpus", "client": 0, "kind": "text", "text": {"text": "detach-client -s spare ; set-option -t spare destroy-unattached on ; kill-window -t other:0"}}
+        ]
+      }
+    },
+    "setup": {
+      "shell": "/bin/sh",
+      "editor": null,
+      "cwd": "/tmp/tmuxspec-recorded/work",
+      "home": "/tmp/tmuxspec-recorded/home",
+      "cli_env_extra": {},
+      "commands": [
+        {"argv": ["new-session", "-d", "-s", "main", "-n", "main", "-x", "80", "-y", "24", "cat", "-"]},
+        {"argv": ["new-session", "-d", "-s", "other", "-n", "other", "-x", "80", "-y", "24", "cat", "-"]},
+        {"argv": ["new-session", "-d", "-s", "spare", "-n", "spare", "-x", "80", "-y", "24", "cat", "-"]}
+      ],
+      "client_specs": [
+        {"session": "main", "size": [80, 24]},
+        {"session": "other", "size": [80, 24]},
+        {"session": "other", "size": [80, 24]},
+        {"session": "spare", "size": [80, 24]}
+      ]
+    },
+    "clients": [{"id": 0, "name": "client-0"}, {"id": 1, "name": "client-1"}, {"id": 2, "name": "client-2"}, {"id": 3, "name": "client-3"}]
+  },
+  "199": {
+    "spec": {
+      "recorded": {
+        "prefix": [
+          {"step_index": 0, "category": "corpus", "client": 0, "kind": "text", "text": {"text": "kill-window -t other:0 ; wait-for x ; display-message -p after"}, "waiting_client": 0},
+          {"step_index": 1, "category": "corpus", "client": "-", "kind": "argv", "argv": ["wait-for", "-S", "x"]}
+        ]
+      }
+    },
+    "setup": {
+      "shell": "/bin/sh",
+      "editor": null,
+      "cwd": "/tmp/tmuxspec-recorded/work",
+      "home": "/tmp/tmuxspec-recorded/home",
+      "cli_env_extra": {},
+      "commands": [
+        {"argv": ["new-session", "-d", "-s", "main", "-n", "main", "-x", "80", "-y", "24", "cat", "-"]},
+        {"argv": ["new-session", "-d", "-s", "other", "-n", "other", "-x", "80", "-y", "24", "cat", "-"]}
+      ],
+      "client_specs": [
+        {"session": "main", "size": [80, 24]},
+        {"session": "other", "size": [80, 24]},
+        {"session": "main", "size": [80, 24]}
+      ]
+    },
+    "clients": [{"id": 0, "name": "client-0"}, {"id": 1, "name": "client-1"}, {"id": 2, "name": "client-2"}]
+  }
+}

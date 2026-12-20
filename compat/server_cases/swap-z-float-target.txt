@@ -1,0 +1,7 @@
+split-window -dh -l 30 -t %0 cat -
+new-pane -d -B none -x 20 -y 8 -X 10 -Y 5 -t %0 cat -
+resize-pane -Z -t %0
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+swap-pane -DZ -s %0 -t %2
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height}'

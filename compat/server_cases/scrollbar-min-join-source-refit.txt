@@ -1,0 +1,16 @@
+split-window -dh cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+resize-window -x 3
+new-window -d cat -
+join-pane -d -s %1 -t %2 ; display-message -p -t @0 '#{window_width}'
+display-message -p -t @0 '#{window_width}'
+split-window -h -t %0 cat -
+set -p -t %0 pane-scrollbars-style width=4
+resize-window -x 3 -t @0
+join-pane -d -s %3 -t %2 ; display-message -p -t @0 '#{pane_id} #{window_width}'
+set -p -u -t %0 pane-scrollbars-style
+split-window -dh -t %0 cat -
+new-pane -d -t %0 cat -
+resize-window -x 3 -t @0
+join-pane -d -s %4 -t %2 ; display-message -p -t @0 '#{window_width}'

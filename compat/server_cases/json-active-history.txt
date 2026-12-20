@@ -1,0 +1,5 @@
+resize-window -x 81 -y 25
+split-window -hd -t %0 cat -
+select-layout '{"V":2,"L":{"t":"h","w":81,"h":25,"x":0,"y":0,"c":[{"t":"p","w":40,"h":25,"x":0,"y":0,"l":0,"i":0},{"t":"p","w":40,"h":25,"x":41,"y":0,"l":2,"i":1}]}}'
+last-pane
+list-panes -F '#{pane_id}:#{pane_active}:#{pane_last}'

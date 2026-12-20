@@ -1,0 +1,68 @@
+import Tmuxspec.Server.KeysDefaultsSupport
+
+namespace Tmuxspec.Server.Keys
+
+open Tmuxspec.Parse
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+check_key_default defaultCheck55 55 117 123 "bind -N 'Switch to a session' BTab { new-pane -E -x75% -y30% -X0 -Y0; move-pane -P bottom-centre; switch-mode -sk }"
+check_key_default defaultCheck56 56 61 67 "bind -N 'Choose a window from a list' w { choose-tree -Zw }"
+check_key_default defaultCheck57 57 87 93 "bind -N 'Kill the active pane' x { confirm-before -p\"kill-pane #P? (y/n)\" kill-pane }"
+check_key_default defaultCheck58 58 53 59 "bind -N 'Zoom the active pane' z { resize-pane -Z }"
+check_key_default defaultCheck59 59 73 79 "bind -N 'Swap the active pane with the pane above' '{' { swap-pane -U }"
+check_key_default defaultCheck60 60 73 79 "bind -N 'Swap the active pane with the pane below' '}' { swap-pane -D }"
+check_key_default defaultCheck61 61 47 53 "bind -N 'Show messages' '~' { show-messages }"
+check_key_default defaultCheck62 62 64 70 "bind -N 'Enter copy mode and scroll up' PPage { copy-mode -u }"
+check_key_default defaultCheck63 63 74 80 "bind -N 'Select the pane above the active pane' -r Up { select-pane -U }"
+check_key_default defaultCheck64 64 76 82 "bind -N 'Select the pane below the active pane' -r Down { select-pane -D }"
+check_key_default defaultCheck65 65 85 91 "bind -N 'Select the pane to the left of the active pane' -r Left { select-pane -L }"
+check_key_default defaultCheck66 66 87 93 "bind -N 'Select the pane to the right of the active pane' -r Right { select-pane -R }"
+check_key_default defaultCheck67 67 80 86 "bind -N 'Set the even-horizontal layout' M-1 { select-layout even-horizontal }"
+check_key_default defaultCheck68 68 76 82 "bind -N 'Set the even-vertical layout' M-2 { select-layout even-vertical }"
+check_key_default defaultCheck69 69 80 86 "bind -N 'Set the main-horizontal layout' M-3 { select-layout main-horizontal }"
+check_key_default defaultCheck70 70 76 82 "bind -N 'Set the main-vertical layout' M-4 { select-layout main-vertical }"
+check_key_default defaultCheck71 71 63 69 "bind -N 'Select the tiled layout' M-5 { select-layout tiled }"
+check_key_default defaultCheck72 72 98 104 "bind -N 'Set the main-horizontal-mirrored layout' M-6 { select-layout main-horizontal-mirrored }"
+check_key_default defaultCheck73 73 94 100 "bind -N 'Set the main-vertical-mirrored layout' M-7 { select-layout main-vertical-mirrored }"
+check_key_default defaultCheck74 74 71 77 "bind -N 'Select the next window with an alert' M-n { next-window -a }"
+check_key_default defaultCheck75 75 72 78 "bind -N 'Rotate through the panes in reverse' M-o { rotate-window -D }"
+check_key_default defaultCheck76 76 79 85 "bind -N 'Select the previous window with an alert' M-p { previous-window -a }"
+check_key_default defaultCheck77 77 83 89 "bind -N 'Move the visible part of the window up' -r S-Up { refresh-client -U 10 }"
+check_key_default defaultCheck78 78 87 93 "bind -N 'Move the visible part of the window down' -r S-Down { refresh-client -D 10 }"
+check_key_default defaultCheck79 79 87 93 "bind -N 'Move the visible part of the window left' -r S-Left { refresh-client -L 10 }"
+check_key_default defaultCheck80 80 89 95 "bind -N 'Move the visible part of the window right' -r S-Right { refresh-client -R 10 }"
+check_key_default defaultCheck81 81 98 104 "bind -N 'Reset so the visible part of the window follows the cursor' -r DC { refresh-client -c }"
+check_key_default defaultCheck82 82 112 118 "bind -N 'Resize the pane up by 5' -r M-Up if -F '#{?floating_pane_flag}' { resizep -D-5 } { resize-pane -U 5 }"
+check_key_default defaultCheck83 83 68 74 "bind -N 'Resize the pane down by 5' -r M-Down { resize-pane -D 5 }"
+check_key_default defaultCheck84 84 116 122 "bind -N 'Resize the pane left by 5' -r M-Left if -F '#{?floating_pane_flag}' { resizep -R-5 } { resize-pane -L 5 }"
+check_key_default defaultCheck85 85 66 72 "bind -N 'Resize the pane right by 5' -r M-Right resize-pane -R 5"
+check_key_default defaultCheck86 86 105 111 "bind -N 'Resize the pane up' -r C-Up if -F '#{?floating_pane_flag}' { resizep -D-1 } { resize-pane -U }"
+check_key_default defaultCheck87 87 61 67 "bind -N 'Resize the pane down' -r C-Down { resize-pane -D }"
+check_key_default defaultCheck88 88 109 115 "bind -N 'Resize the pane left' -r C-Left if -F '#{?floating_pane_flag}' { resizep -R-1 } { resize-pane -L }"
+check_key_default defaultCheck89 89 63 69 "bind -N 'Resize the pane right' -r C-Right { resize-pane -R }"
+check_key_default defaultCheck90 90 59 65 "bind -N 'Move a floating pane' g { switch-client -Tmove }"
+check_key_default defaultCheck91 91 75 81 "bind -Tmove -N 'Move pane to top-left corner' 1 { move-pane -P top-left }"
+check_key_default defaultCheck92 92 77 83 "bind -Tmove -N 'Move pane to top-right corner' 2 { move-pane -P top-right }"
+check_key_default defaultCheck93 93 81 87 "bind -Tmove -N 'Move pane to bottom-left corner' 3 { move-pane -P bottom-left }"
+check_key_default defaultCheck94 94 83 89 "bind -Tmove -N 'Move pane to bottom-right corner' 4 { move-pane -P bottom-right }"
+check_key_default defaultCheck95 95 113 119 "bind -Tmove -N 'Move pane to top-left corner and resize' M-1 { resize-pane -x50% -y50%; move-pane -P top-left }"
+check_key_default defaultCheck96 96 115 121 "bind -Tmove -N 'Move pane to top-right corner and resize' M-2 { resize-pane -x50% -y50%; move-pane -P top-right }"
+check_key_default defaultCheck97 97 119 125 "bind -Tmove -N 'Move pane to bottom-left corner and resize' M-3 { resize-pane -x50% -y50%; move-pane -P bottom-left }"
+check_key_default defaultCheck98 98 121 127 "bind -Tmove -N 'Move pane to bottom-right corner and resize' M-4 { resize-pane -x50% -y50%; move-pane -P bottom-right }"
+check_key_default defaultCheck99 99 68 74 "bind -Tmove -N 'Move pane to top' 'Up' { move-pane -P top-centre }"
+check_key_default defaultCheck100 100 77 83 "bind -Tmove -N 'Move pane to bottom' 'Down' { move-pane -P bottom-centre  }"
+check_key_default defaultCheck101 101 72 78 "bind -Tmove -N 'Move pane to left' 'Left' { move-pane -P centre-left }"
+check_key_default defaultCheck102 102 75 81 "bind -Tmove -N 'Move pane to right' 'Right' { move-pane -P centre-right }"
+check_key_default defaultCheck103 103 103 109 "bind -Tmove -N 'Move pane to top and resize' 'M-Up' { resizep -x100% -y50%; move-pane -P top-centre }"
+check_key_default defaultCheck104 104 112 118 "bind -Tmove -N 'Move pane to bottom and resize' 'M-Down' { resizep -x100% -y50%; move-pane -P bottom-centre  }"
+check_key_default defaultCheck105 105 107 113 "bind -Tmove -N 'Move pane to left and resize' 'M-Left' { resizep -x50% -y100%; move-pane -P centre-left }"
+check_key_default defaultCheck106 106 110 116 "bind -Tmove -N 'Move pane to right and resize' 'M-Right' { resizep -x50% -y100%; move-pane -P centre-right }"
+check_key_default defaultCheck107 107 102 108 "bind -Tmove -N 'Move pane to fill the window' 0 { resize-pane -x100% -y100%; move-pane -P top-left }"
+check_key_default defaultCheck108 108 492 256 "bind -Tmove -N 'Display move menu' , { if -F '#{pane_floating_flag}' { display-menu -xP -yP -T '#[align=centre]Move'  'Centre' 'c' {move-pane -P centre} '' 'Top Left' '1' {move-pane -P top-left} 'Top Right' '2' {move-pane -P top-right} 'Bottom Left' '3' {move-pane -P bottom-left} 'Bottom Right' '4' {move-pane -P bottom-right} '' 'Top' 't' {move-pane -P top-centre} 'Bottom' 'b' {move-pane -P bottom-centre} 'Left' 'l' {move-pane -P centre-left} 'Right' 'r' {move-pane -P centre-right} } }"
+check_key_default defaultCheck109 109 743 256 "bind -Tmove -N 'Display move and resize menu' . { if -F '#{pane_floating_flag}' { display-menu -xP -yP -T '#[align=centre]Move & Resize'  'Fill' '0' {resize-pane -x100% -y100%; move-pane -P top-left} '' 'Top Left' '1' {resize-pane -x50% -y50%; move-pane -P top-left} 'Top Right' '2' {resize-pane -x50% -y50%; move-pane -P top-right} 'Bottom Left' '3' {resize-pane -x50% -y50%; move-pane -P bottom-left} 'Bottom Right' '4' {resize-pane -x50% -y50%; move-pane -P bottom-right} '' 'Top' 't' {resize-pane -x100% -y50%; move-pane -P top-centre} 'Bottom' 'b' {resize-pane -x100% -y50%; move-pane -P bottom-centre} 'Left' 'l' {resize-pane -x50% -y100%; move-pane -P centre-left} 'Right' 'r' {resize-pane -x50% -y100%; move-pane -P centre-right} } }"
+check_key_default defaultCheck110 110 560 256 "bind -N 'Display window menu' < { display-menu -xW -yW -T '#[align=centre]#{window_index}:#{window_name}'  '#{?#{>:#{session_windows},1},,-}Swap Left' 'l' {swap-window -t:-1} '#{?#{>:#{session_windows},1},,-}Swap Right' 'r' {swap-window -t:+1} '#{?pane_marked_set,,-}Swap Marked' 's' {swap-window} '' 'Kill' 'X' {kill-window} 'Respawn' 'R' {respawn-window -k} '#{?pane_marked,Unmark,Mark}' 'm' {select-pane -m} 'Rename' 'n' {command-prompt -FI \"#W\" {rename-window -t '#{window_id}' -- '%%'}} '' 'New After' 'w' {new-window -a} 'New At End' 'W' {new-window} }"
+
+end Tmuxspec.Server.Keys

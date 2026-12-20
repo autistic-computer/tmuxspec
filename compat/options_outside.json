@@ -1,0 +1,112 @@
+[
+  {
+    "id": "show-format-F",
+    "kind": "skip_step",
+    "cmds": ["show-options", "show-window-options", "show-hooks"],
+    "flags_any": ["F"],
+    "argv_regex": "-[A-Za-z]*F."
+  },
+  {
+    "id": "set-hook-monitor-B",
+    "kind": "skip_step",
+    "cmds": ["set-hook"],
+    "flags_any": ["B"],
+    "argv_regex": "-[A-Za-z]*B."
+  },
+  {
+    "id": "show-hooks-monitor-B",
+    "kind": "skip_step",
+    "cmds": ["show-hooks"],
+    "flags_any": ["B"]
+  },
+  {
+    "id": "hook-fire-E",
+    "kind": "skip_step",
+    "cmds": ["set-hook"],
+    "flags_any": ["E"],
+    "min_pos": 1,
+    "max_pos": 1,
+    "name_regex": "^@"
+  },
+  {
+    "id": "hook-fire-R",
+    "kind": "skip_step",
+    "cmds": ["set-hook"],
+    "flags_any": ["R"],
+    "min_pos": 1
+  },
+  {
+    "id": "expand-option-name",
+    "kind": "skip_step",
+    "name_regex": "#"
+  },
+  {
+    "id": "expand-set-F",
+    "kind": "skip_step",
+    "cmds": ["set-option", "set-window-option"],
+    "flags_any": ["F"],
+    "value_regex": "#"
+  },
+  {
+    "id": "parse-command-env-hook",
+    "kind": "skip_step",
+    "cmds": ["set-hook"],
+    "value_regex": "(?:^|[;\\n]\\s*)(?:%hidden\\s+)?[A-Za-z_][A-Za-z0-9_]*="
+  },
+  {
+    "id": "parse-command-env-opt",
+    "kind": "skip_step",
+    "option_types": ["COMMAND", "COMMAND|IS_ARRAY|IS_HOOK"],
+    "value_regex": "(?:^|[;\\n]\\s*)(?:%hidden\\s+)?[A-Za-z_][A-Za-z0-9_]*="
+  },
+  {
+    "id": "caret-high-byte-key",
+    "kind": "skip_step",
+    "cmds": ["set-option", "set-window-option"],
+    "option_types": ["KEY"],
+    "value_hex_regex": "^5e[89a-f][0-9a-f]$"
+  },
+  {
+    "id": "outside-key-hex",
+    "kind": "skip_step",
+    "cmds": ["set-option", "set-window-option"],
+    "option_types": ["KEY"],
+    "value_regex": "^0x(?a:\\s)*[+]?(?:0[xX])?0*(?:1[0-3][0-9a-fA-F]{4}|[1-9a-fA-F][0-9a-fA-F]{4})(?![0-9a-fA-F])"
+  },
+  {
+    "id": "outside-key-utf8",
+    "kind": "skip_step",
+    "cmds": ["set-option", "set-window-option"],
+    "option_types": ["KEY"],
+    "value_hex_regex": "^(?:5e)?(?:(?:43|63|4d|6d|53|73)2d)*(?:f0[9ab][0-9a-f]|f[1-4][89ab][0-9a-f])(?:[89ab][0-9a-f]){2}$"
+  },
+  {
+    "id": "armed-hooks",
+    "kind": "skip_step",
+    "cmds": ["set-option", "set-window-option", "set-hook"],
+    "flags_none": ["u", "U"],
+    "options": [
+      "after-set-option",
+      "after-set-hook",
+      "after-show-options",
+      "after-show-hooks",
+      "command-error",
+      "pane-resized",
+      "window-layout-changed",
+      "window-resized",
+      "window-renamed",
+      "alert-activity",
+      "alert-bell",
+      "alert-silence"
+    ],
+    "missing_value": false
+  },
+  {
+    "id": "unset-gU-bad-target",
+    "kind": "skip_step",
+    "cmds": ["set-option"],
+    "flags_all": ["U", "g"],
+    "has_t": true,
+    "target_regex": "^(?:nosuch(?::.*)?|[^:]+:99|%999|@999|\\$99)$"
+  }
+]

@@ -1,0 +1,9 @@
+new-pane -d -t %0 cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+set -p -t %1 pane-scrollbars-style width=4
+rotate-window -D -t @0
+display-message -p -t %1 '#{pane_left},#{pane_right},#{pane_width}'
+resize-window -t @0 -x 70 -y 20
+display-message -p -t %1 '#{pane_left},#{pane_right},#{pane_width}'
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height}'

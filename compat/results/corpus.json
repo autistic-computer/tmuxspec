@@ -1,0 +1,720 @@
+{
+ "tmux": "tmux 3.8",
+ "scenarios": 283,
+ "scenarios_with_compared_steps": 53,
+ "lines": 3765,
+ "replayed": 1220,
+ "candidates": 316,
+ "compared": 179,
+ "matched": 179,
+ "select_layout_steps": 4,
+ "select_layout_refusals": 1,
+ "skipped": {
+  "flags outside the model": 56,
+  "state outside the model: floating": 42,
+  "unparsed flags": 3,
+  "arguments outside the model": 11,
+  "state outside the model: floating, pane-border-status": 2,
+  "state outside the model: zoomed": 7,
+  "state outside the model: floating, zoomed": 4,
+  "target not found": 4,
+  "pane command may exit and close the pane": 1,
+  "state outside the model: requested window size unknown": 3,
+  "state outside the model: pane-border-status": 4
+ },
+ "mismatched_steps": 0,
+ "mismatches": [],
+ "broken_tilings_reproduced": [
+  [
+   "known-spread-mixed.txt",
+   "select-layout -t w:0.0 -E"
+  ]
+ ],
+ "skipped_lines": [
+  [
+   "float-keys.txt",
+   "flags outside the model",
+   "resize-pane -M"
+  ],
+  [
+   "float-keys.txt",
+   "state outside the model: floating",
+   "kill-pane -t empty.0"
+  ],
+  [
+   "floating-events.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -x 30 -y 8"
+  ],
+  [
+   "floating-events.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -L 2"
+  ],
+  [
+   "floating-events.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -D 1"
+  ],
+  [
+   "floating-events.txt",
+   "state outside the model: floating",
+   "split-window -h -t w.1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "split-window -d -h -t w.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -x 30 -y 8"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -L 3"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -D 2"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.1 -U -D 1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "err: resize-pane -t w.1 -x 0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "err: resize-pane -t w.1 -D -200"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "split-window -h -t w.2"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "swap-pane -s w.2 -t w.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "swap-pane -s w.2 -t w.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"v\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"l\":0,\"i\":0,\"I\":\"%1\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":12,\"y\":6,\"l\":4,\"i\":4,\"z\":5,\"I\":\"%4\"},{\"t\":\"p\",\"w\":31,\"h\":10,\"x\":56,\"y\":17,\"l\":2,\"i\":1,\"z\":3,\"I\":\"%3\"}]},{\"t\":\"p\",\"w\":35,\"h\":6,\"x\":4,\"y\":2,\"a\":true,\"i\":2,\"z\":0,\"I\":\"%0\"},{\"t\":\"p\",\"w\":35,\"h\":6,\"x\":41,\"y\":2,\"l\":1,\"i\":6,\"z\":1,\"I\":\"%6\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":16,\"y\":8,\"l\":3,\"i\":5,\"z\":2,\"I\":\"%5\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":7,\"y\":8,\"l\":5,\"i\":3,\"z\":4,\"I\":\"%2\"}]}}'"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"v\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":39,\"h\":24,\"x\":0,\"y\":0,\"l\":1,\"i\":0,\"I\":\"%0\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":12,\"y\":6,\"l\":4,\"i\":4,\"z\":4,\"I\":\"%4\"},{\"t\":\"p\",\"w\":40,\"h\":24,\"x\":40,\"y\":0,\"a\":true,\"i\":1,\"I\":\"%3\"}]},{\"t\":\"p\",\"w\":35,\"h\":6,\"x\":4,\"y\":2,\"l\":0,\"i\":2,\"z\":0,\"I\":\"%1\"},{\"t\":\"p\",\"w\":35,\"h\":6,\"x\":41,\"y\":2,\"l\":2,\"i\":6,\"z\":1,\"I\":\"%6\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":16,\"y\":8,\"l\":3,\"i\":5,\"z\":2,\"I\":\"%5\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":7,\"y\":8,\"l\":5,\"i\":3,\"z\":3,\"I\":\"%2\"}]}}'"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t w.3"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t w even-horizontal"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-window -t w -x 30 -y 10"
+  ],
+  [
+   "floating-panes.txt",
+   "unparsed flags",
+   "err: split-window -L -t errs.1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t alone.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t alone.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t alone.0"
+  ],
+  [
+   "floating-panes.txt",
+   "flags outside the model",
+   "swap-pane -D -t swaps.1"
+  ],
+  [
+   "floating-panes.txt",
+   "flags outside the model",
+   "err: swap-pane -D -t swaps.2"
+  ],
+  [
+   "floating-panes.txt",
+   "flags outside the model",
+   "err: swap-pane -U -t swaps.2"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "err: swap-pane -s swaps.3 -t swaps.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "err: swap-pane -s swaps.0 -t swaps.3"
+  ],
+  [
+   "floating-panes.txt",
+   "arguments outside the model",
+   "select-layout -t col '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":4,\"y\":2,\"a\":true,\"i\":0,\"z\":0,\"I\":\"%17\"},{\"t\":\"v\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":80,\"h\":12,\"x\":0,\"y\":0,\"l\":1,\"i\":1,\"I\":\"%18\"},{\"t\":\"p\",\"w\":80,\"h\":11,\"x\":0,\"y\":13,\"l\":0,\"i\":2,\"I\":\"%19\"}]}]}}'"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t sl even-horizontal"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "err: split-window -h -E -t sl.1 true"
+  ],
+  [
+   "floating-panes.txt",
+   "flags outside the model",
+   "err: split-window -h -B sideways -t sl.1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating, pane-border-status",
+   "resize-pane -t sl.1 -y 8"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating, pane-border-status",
+   "resize-pane -t sl.1 -y 6"
+  ],
+  [
+   "floating-panes.txt",
+   "flags outside the model",
+   "resize-pane -Z -t sl.1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: zoomed",
+   "resize-pane -t sl.1 -x 30"
+  ],
+  [
+   "floating-panes.txt",
+   "flags outside the model",
+   "resize-pane -Z -t sl.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: zoomed",
+   "resize-pane -t sl.1 -y 5"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "split-window -h -l bad -t fl.1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-pane -t rt.2 -x 30 -y 8"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "resize-pane -t rt.0 -x 20"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t rt '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":40,\"h\":24,\"x\":0,\"y\":0,\"l\":2,\"i\":0,\"I\":\"%35\"},{\"t\":\"p\",\"w\":40,\"h\":6,\"x\":8,\"y\":4,\"a\":true,\"i\":3,\"z\":0,\"I\":\"%38\"},{\"t\":\"p\",\"w\":28,\"h\":6,\"x\":4,\"y\":2,\"l\":0,\"i\":2,\"z\":1,\"I\":\"%37\"},{\"t\":\"p\",\"w\":39,\"h\":24,\"x\":41,\"y\":0,\"l\":1,\"i\":1,\"I\":\"%36\"}]}}'"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t rt.3"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t rt '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":40,\"h\":24,\"x\":0,\"y\":0,\"l\":1,\"i\":0,\"I\":\"%35\"},{\"t\":\"p\",\"w\":28,\"h\":6,\"x\":4,\"y\":2,\"a\":true,\"i\":2,\"z\":0,\"I\":\"%37\"},{\"t\":\"p\",\"w\":39,\"h\":24,\"x\":41,\"y\":0,\"l\":0,\"i\":1,\"I\":\"%36\"}]}}'"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t rt.1"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "kill-pane -t rt.0"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t rt '{\"V\":2,\"L\":{\"t\":\"p\",\"w\":28,\"h\":6,\"x\":4,\"y\":2,\"a\":true,\"i\":0,\"z\":0,\"I\":\"%37\"}}'"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -t lz tiled"
+  ],
+  [
+   "floating-panes.txt",
+   "state outside the model: floating",
+   "select-layout -o -t lz"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w.0"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating, zoomed",
+   "kill-pane -t w.3"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating",
+   "kill-pane -t w.2"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating",
+   "kill-pane -t w.2"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating",
+   "resize-pane -t w.2 -x 22 -y 8"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w.2"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w.2"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t modal.1"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating, zoomed",
+   "err: swap-pane -s modal.2 -t modal.0"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating, zoomed",
+   "kill-pane -t modal.2"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating, zoomed",
+   "kill-pane -t modal.1"
+  ],
+  [
+   "floating-zoom.txt",
+   "state outside the model: floating",
+   "kill-pane -t modal.1"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t zf.0"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t jz.2"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t sz.0"
+  ],
+  [
+   "floating-zoom.txt",
+   "flags outside the model",
+   "swap-pane -d -Z -s sz.0 -t sz.1"
+  ],
+  [
+   "formats-options-3-8.txt",
+   "flags outside the model",
+   "split-window -d -t w:borders -B double"
+  ],
+  [
+   "formats-options-3-8.txt",
+   "flags outside the model",
+   "err: split-window -d -t w:borders -B wavy"
+  ],
+  [
+   "formats-options-3-8.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:borders.0"
+  ],
+  [
+   "formats-options-3-8.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:borders.0"
+  ],
+  [
+   "hooks-events-structure.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:5.0"
+  ],
+  [
+   "hooks-events-structure.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:5.0"
+  ],
+  [
+   "hooks-events-structure.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.0"
+  ],
+  [
+   "hooks-events-structure.txt",
+   "flags outside the model",
+   "swap-pane -Z -s w:0.0 -t w:0.0"
+  ],
+  [
+   "hooks-events-structure.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.0"
+  ],
+  [
+   "last-pane-input-off.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.0"
+  ],
+  [
+   "layout-json-v2.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.1"
+  ],
+  [
+   "layout-json-v2.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.1"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":40,\"h\":24,\"x\":0,\"y\":0,\"a\":true,\"i\":2,\"I\":\"%9\"},{\"t\":\"v\",\"w\":39,\"h\":24,\"x\":41,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":39,\"h\":12,\"x\":41,\"y\":0,\"l\":0,\"i\":0},{\"t\":\"p\",\"w\":39,\"h\":11,\"x\":41,\"y\":13,\"l\":1,\"i\":1}]}]}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"v\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":80,\"h\":12,\"x\":0,\"y\":0,\"i\":5},{\"t\":\"p\",\"w\":80,\"h\":5,\"x\":0,\"y\":13,\"l\":3,\"i\":6},{\"t\":\"p\",\"w\":80,\"h\":5,\"x\":0,\"y\":19,\"i\":7}]}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"v\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":80,\"h\":12,\"x\":0,\"y\":0,\"i\":0},{\"t\":\"p\",\"w\":80,\"h\":5,\"x\":0,\"y\":13,\"i\":1},{\"t\":\"p\",\"w\":80,\"h\":5,\"x\":0,\"y\":19,\"i\":2},{\"t\":\"p\",\"w\":80,\"h\":5,\"x\":0,\"y\":19,\"i\":3,\"z\":0}]}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":20,\"h\":24,\"x\":0,\"y\":0,\"i\":3,\"l\":0},{\"t\":\"p\",\"w\":19,\"h\":24,\"x\":21,\"y\":0,\"i\":1},{\"t\":\"p\",\"w\":19,\"h\":24,\"x\":41,\"y\":0,\"i\":2,\"a\":true},{\"t\":\"p\",\"w\":19,\"h\":24,\"x\":61,\"y\":0,\"i\":0,\"l\":1}]}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":60,\"h\":20,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":20,\"h\":20,\"x\":0,\"y\":0,\"i\":0},{\"t\":\"p\",\"w\":19,\"h\":20,\"x\":21,\"y\":0,\"i\":1},{\"t\":\"p\",\"w\":19,\"h\":20,\"x\":41,\"y\":0,\"i\":2}]}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":3,\"L\":{\"t\":\"p\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"i\":0}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"p\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"i\":0}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"L\":{\"t\":\"h\",\"w\":80,\"h\":24,\"x\":0,\"y\":0,\"c\":[{\"t\":\"p\",\"w\":40,\"h\":24,\"x\":0,\"y\":0,\"i\":0},{\"t\":\"p\",\"w\":39,\"h\":24,\"x\":41,\"y\":0,\"i\":0}]}}'"
+  ],
+  [
+   "layout-json-v2.txt",
+   "arguments outside the model",
+   "select-layout -t w '{\"V\":2,\"V\":2}'"
+  ],
+  [
+   "manual-window-size-transition.txt",
+   "flags outside the model",
+   "resize-window -t msize:0 -A"
+  ],
+  [
+   "manual-window-size-transition.txt",
+   "flags outside the model",
+   "resize-window -t msize:0 -R 5"
+  ],
+  [
+   "manual-window-size-transition.txt",
+   "flags outside the model",
+   "resize-window -t msize:0 -a"
+  ],
+  [
+   "pane-exact-target-prefix.txt",
+   "target not found",
+   "kill-pane -t =w"
+  ],
+  [
+   "pane-selection-marked.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.0"
+  ],
+  [
+   "pane-selection-marked.txt",
+   "state outside the model: zoomed",
+   "split-window -d -t w:0.0"
+  ],
+  [
+   "pane-spawn-options.txt",
+   "arguments outside the model",
+   "split-window -d -t w:main.0 -E echo nope"
+  ],
+  [
+   "pane-spawn-options.txt",
+   "target not found",
+   "split-window -d -t missing: -E echo nope"
+  ],
+  [
+   "pane-spawn-retain.txt",
+   "flags outside the model",
+   "split-window -d -k -t w:0.0 true"
+  ],
+  [
+   "pane-spawn-retain.txt",
+   "flags outside the model",
+   "split-window -d -m \"gone #{pane_dead_status}\" -t w:0.0 false"
+  ],
+  [
+   "pane-spawn-retain.txt",
+   "flags outside the model",
+   "split-window -d -k -m both -t w:0.0 true"
+  ],
+  [
+   "pane-spawn-retain.txt",
+   "pane command may exit and close the pane",
+   "split-window -d -t w:0.0 true"
+  ],
+  [
+   "pane-spawn-retain.txt",
+   "unparsed flags",
+   "split-window -d -m"
+  ],
+  [
+   "pane-spawn-retain.txt",
+   "unparsed flags",
+   "split-window -d -k -m"
+  ],
+  [
+   "pane-spawn-style-title-v2.txt",
+   "flags outside the model",
+   "out: split-window -d -t w:0.0 -s fg=red -s fg=not-a-colour -S fg=green -S fg=yellow -R fg=cyan -R fg=magenta -T ignored -T [detached:#{pane_title}:#{pane_index}:#{pane_active}:#{command}] -P -F #{pane_index}:[#{pane_title}]"
+  ],
+  [
+   "pane-spawn-style-title-v2.txt",
+   "flags outside the model",
+   "out: splitw -t w:0.0 -T [selected:#{pane_title}:#{pane_index}:#{pane_active}:#{command}] -P -F #{pane_index}:[#{pane_title}]"
+  ],
+  [
+   "pane-target-grammar.txt",
+   "target not found",
+   "kill-pane -t {marked}"
+  ],
+  [
+   "resize-window.txt",
+   "flags outside the model",
+   "resizew -t w:0 -R 3"
+  ],
+  [
+   "resize-window.txt",
+   "flags outside the model",
+   "resize-window -t w:0 -D 2"
+  ],
+  [
+   "resize-window.txt",
+   "flags outside the model",
+   "resize-window -t w:0 -L"
+  ],
+  [
+   "resize-window.txt",
+   "flags outside the model",
+   "resize-window -t w:0 -U"
+  ],
+  [
+   "resize-window.txt",
+   "state outside the model: requested window size unknown",
+   "resize-window -t w:0 -x 0"
+  ],
+  [
+   "resize-window.txt",
+   "state outside the model: requested window size unknown",
+   "resize-window -t w:0 -x 10001"
+  ],
+  [
+   "resize-window.txt",
+   "state outside the model: requested window size unknown",
+   "resize-window -t w:0 banana"
+  ],
+  [
+   "resize-window.txt",
+   "target not found",
+   "resize-window -t missing -x bad"
+  ],
+  [
+   "kill-filters.txt",
+   "flags outside the model",
+   "kill-pane -a -t keep:stay.0 -f '#{==:#{pane_index},1}'"
+  ],
+  [
+   "kill-filters.txt",
+   "flags outside the model",
+   "kill-pane -t keep:stay.0 -f 1"
+  ],
+  [
+   "pane-border-status.txt",
+   "state outside the model: pane-border-status",
+   "split-window -h -t w:0.1"
+  ],
+  [
+   "pane-border-status.txt",
+   "state outside the model: pane-border-status",
+   "kill-pane -t w:0.2"
+  ],
+  [
+   "pane-border-status.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.0"
+  ],
+  [
+   "pane-border-status.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.0"
+  ],
+  [
+   "pane-border-status.txt",
+   "state outside the model: pane-border-status",
+   "kill-pane -t w:0.1"
+  ],
+  [
+   "pane-border-status.txt",
+   "state outside the model: pane-border-status",
+   "split-window -h"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "flags outside the model",
+   "split-window -d -hZ -t zhidden:0.0"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "state outside the model: zoomed",
+   "split-window -d -v -t zhidden:0.2"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "flags outside the model",
+   "resize-pane -Z -t zhidden:0.0"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "flags outside the model",
+   "resize-pane -Z -t zhidden:0.0"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "flags outside the model",
+   "split-window -d -hZ -t zkill:0.0"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "state outside the model: zoomed",
+   "kill-pane -t zkill:0.2"
+  ],
+  [
+   "split-window-zoom-hidden-width.txt",
+   "flags outside the model",
+   "split-window -d -hZ -t zselect:0.0"
+  ],
+  [
+   "split-window-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t zoomcase:0.0"
+  ],
+  [
+   "split-window-zoom.txt",
+   "state outside the model: zoomed",
+   "split-window -d -h -t zoomcase:0.0"
+  ],
+  [
+   "split-window-zoom.txt",
+   "flags outside the model",
+   "split-window -d -hZ -t zoomcase:0.0"
+  ],
+  [
+   "split-window-zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t zoomcase:0.0"
+  ],
+  [
+   "split-window-zoom.txt",
+   "flags outside the model",
+   "split-window -hZ -t zoomcase:0.0"
+  ],
+  [
+   "zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.1"
+  ],
+  [
+   "zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.1"
+  ],
+  [
+   "zoom.txt",
+   "flags outside the model",
+   "resize-pane -Z -t w:0.1"
+  ],
+  [
+   "zoom.txt",
+   "state outside the model: zoomed",
+   "select-layout -t w:0 bogus"
+  ]
+ ]
+}

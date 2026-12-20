@@ -1,0 +1,8 @@
+split-window -d -h -t %0 cat -
+select-layout -t @0 even-horizontal
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+set -p -t %1 pane-scrollbars-style width=4
+rotate-window -D -t @0
+select-layout -t @0 even-horizontal
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height}'

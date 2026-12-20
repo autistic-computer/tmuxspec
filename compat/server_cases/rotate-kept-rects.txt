@@ -1,0 +1,6 @@
+new-pane -d -t %0 cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+set -p -t %1 pane-scrollbars-style width=4
+rotate-window -D -t @0
+display-message -p -t %1 '#{pane_left},#{pane_right},#{pane_width}'

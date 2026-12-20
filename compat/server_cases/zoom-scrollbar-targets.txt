@@ -1,0 +1,17 @@
+split-window -dh -t %0 cat -
+resize-pane -Z -t %1
+set-option -w -t @0 pane-scrollbars on
+set-option -w -t @0 pane-scrollbars-position left
+display-message -p -t '{right-of}' '#{pane_id}'
+set-option -p -t '{right-of}' @x hit
+select-pane -t '{right-of}'
+display-message -p '#{pane_id} #{window_zoomed_flag}'
+kill-pane -t %0
+split-window -hb -l 4 -d -t %1 cat -
+resize-pane -Z -t %1
+set-option -w -t @0 pane-scrollbars-style width=3,pad=2
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_width}'
+display-message -p -t '{down-of}' '#{pane_id}'
+set-option -p -t '{down-of}' @x hit
+select-pane -t '{down-of}'
+display-message -p '#{pane_id} #{window_zoomed_flag}'

@@ -1,0 +1,67 @@
+import Tmuxspec.Server.KeysDefaultsSupport
+
+namespace Tmuxspec.Server.Keys
+
+open Tmuxspec.Parse
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+check_key_default defaultCheck0 0 51 57 "bind -N 'Send the prefix key' C-b { send-prefix }"
+check_key_default defaultCheck1 1 58 64 "bind -N 'Rotate through the panes' C-o { rotate-window }"
+check_key_default defaultCheck2 2 61 67 "bind -N 'Suspend the current client' C-z { suspend-client }"
+check_key_default defaultCheck3 3 52 58 "bind -N 'Select next layout' Space { next-layout }"
+check_key_default defaultCheck4 4 55 61 "bind -N 'Break pane to a new window' ! { break-pane }"
+check_key_default defaultCheck5 5 56 62 "bind -N 'Split window vertically' '\"' { split-window }"
+check_key_default defaultCheck6 6 55 61 "bind -N 'List all paste buffers' '#' { list-buffers }"
+check_key_default defaultCheck7 7 91 97 "bind -N 'Rename current session' '$' { command-prompt -I'#S' { rename-session -- '%%' } }"
+check_key_default defaultCheck8 8 59 65 "bind -N 'Split window horizontally' % { split-window -h }"
+check_key_default defaultCheck9 9 90 96 "bind -N 'Kill current window' & { confirm-before -p\"kill-window #W? (y/n)\" kill-window }"
+check_key_default defaultCheck10 10 103 109 "bind -N 'Prompt for window index to select' \"'\" { command-prompt -pindex { select-window -t ':%%' } }"
+check_key_default defaultCheck11 11 44 50 "bind -N 'New floating pane' * { new-pane }"
+check_key_default defaultCheck12 12 118 124 "bind -N 'Toggle pane between floating and tiled' @ { if -F '#{pane_floating_flag}' { join-pane } { break-pane -W } }"
+check_key_default defaultCheck13 13 60 66 "bind -N 'Switch to previous client' ( { switch-client -p }"
+check_key_default defaultCheck14 14 56 62 "bind -N 'Switch to next client' ) { switch-client -n }"
+check_key_default defaultCheck15 15 87 93 "bind -N 'Rename current window' , { command-prompt -I'#W' { rename-window -- '%%' } }"
+check_key_default defaultCheck16 16 67 73 "bind -N 'Delete the most recent paste buffer' - { delete-buffer }"
+check_key_default defaultCheck17 17 80 86 "bind -N 'Move the current window' . { command-prompt { move-window -t '%%' } }"
+check_key_default defaultCheck18 18 86 92 "bind -N 'Describe key binding' '/' { command-prompt -kpkey  { list-keys -1N '%%' } }"
+check_key_default defaultCheck19 19 53 59 "bind -N 'Select window 0' 0 { select-window -t:=0 }"
+check_key_default defaultCheck20 20 53 59 "bind -N 'Select window 1' 1 { select-window -t:=1 }"
+check_key_default defaultCheck21 21 53 59 "bind -N 'Select window 2' 2 { select-window -t:=2 }"
+check_key_default defaultCheck22 22 53 59 "bind -N 'Select window 3' 3 { select-window -t:=3 }"
+check_key_default defaultCheck23 23 53 59 "bind -N 'Select window 4' 4 { select-window -t:=4 }"
+check_key_default defaultCheck24 24 53 59 "bind -N 'Select window 5' 5 { select-window -t:=5 }"
+check_key_default defaultCheck25 25 53 59 "bind -N 'Select window 6' 6 { select-window -t:=6 }"
+check_key_default defaultCheck26 26 53 59 "bind -N 'Select window 7' 7 { select-window -t:=7 }"
+check_key_default defaultCheck27 27 53 59 "bind -N 'Select window 8' 8 { select-window -t:=8 }"
+check_key_default defaultCheck28 28 53 59 "bind -N 'Select window 9' 9 { select-window -t:=9 }"
+check_key_default defaultCheck29 29 53 59 "bind -N 'Prompt for a command' : { command-prompt }"
+check_key_default defaultCheck30 30 63 69 "bind -N 'Move to the previously active pane' \\; { last-pane }"
+check_key_default defaultCheck31 31 68 74 "bind -N 'Choose a paste buffer from a list' = { choose-buffer -Z }"
+check_key_default defaultCheck32 32 48 54 "bind -N 'List key bindings' ? { list-keys -N }"
+check_key_default defaultCheck33 33 73 79 "bind -N 'Choose and detach a client from a list' D { choose-client -Z }"
+check_key_default defaultCheck34 34 58 64 "bind -N 'Spread panes out evenly' E { select-layout -E }"
+check_key_default defaultCheck35 35 60 66 "bind -N 'Switch to the last client' L { switch-client -l }"
+check_key_default defaultCheck36 36 54 60 "bind -N 'Clear the marked pane' M { select-pane -M }"
+check_key_default defaultCheck37 37 85 91 "bind -N 'Change the pane title' T { command-prompt -I'#T' { select-pane -T '%%' } }"
+check_key_default defaultCheck38 38 43 49 "bind -N 'Enter copy mode' [ { copy-mode }"
+check_key_default defaultCheck39 39 68 74 "bind -N 'Paste the most recent paste buffer' ] { paste-buffer -p }"
+check_key_default defaultCheck40 40 48 54 "bind -N 'Create a new window' c { new-window }"
+check_key_default defaultCheck41 41 57 63 "bind -N 'Detach the current client' d { detach-client }"
+check_key_default defaultCheck42 42 77 83 "bind -N 'Search for a pane' f { command-prompt { find-window -Z -- '%%' } }"
+check_key_default defaultCheck43 43 60 66 "bind -N 'Display window information' i { display-message }"
+check_key_default defaultCheck44 44 66 72 "bind -N 'Select the previously current window' l { last-window }"
+check_key_default defaultCheck45 45 55 61 "bind -N 'Toggle the marked pane' m { select-pane -m }"
+check_key_default defaultCheck46 46 52 58 "bind -N 'Select the next window' n { next-window }"
+check_key_default defaultCheck47 47 56 62 "bind -N 'Select the next pane' o { select-pane -t:.+ }"
+check_key_default defaultCheck48 48 53 59 "bind -N 'Customize options' C { customize-mode -Z }"
+check_key_default defaultCheck49 49 60 66 "bind -N 'Select the previous window' p { previous-window }"
+check_key_default defaultCheck50 50 52 58 "bind -N 'Display pane numbers' q { display-panes }"
+check_key_default defaultCheck51 51 58 64 "bind -N 'Redraw the current client' r { refresh-client }"
+check_key_default defaultCheck52 52 62 68 "bind -N 'Choose a session from a list' s { choose-tree -Zs }"
+check_key_default defaultCheck53 53 41 47 "bind -N 'Show a clock' t { clock-mode }"
+check_key_default defaultCheck54 54 115 121 "bind -N 'Switch to a window' Tab { new-pane -E -x75% -y30% -X0 -Y0; move-pane -P bottom-centre; switch-mode -wk }"
+
+end Tmuxspec.Server.Keys

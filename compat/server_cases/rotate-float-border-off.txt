@@ -1,0 +1,5 @@
+set -w -t @0 pane-border-status top
+new-pane -d -B none -x 20 -y 8 -X 10 -Y 5 -t %0 cat -
+set -w -t @0 pane-border-status off
+rotate-window -D -t @0
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height}'

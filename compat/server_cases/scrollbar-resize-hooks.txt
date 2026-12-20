@@ -1,0 +1,9 @@
+split-window -dh -t %0 cat -
+set-option -w -t @0 pane-scrollbars on
+set-hook -g pane-resized "set-option -gaF @log '#{hook_pane}:#{hook_old_width}>#{hook_width} '"
+resize-window -t @0 -x 100
+show-options -gv @log
+set-option -g @log ''
+kill-pane -t %1
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_width}'

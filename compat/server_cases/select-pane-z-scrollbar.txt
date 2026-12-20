@@ -1,0 +1,5 @@
+split-window -dh -t %0 cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+select-pane -RZ -t %0
+display-message -p '#{pane_id}'

@@ -1,0 +1,10 @@
+split-window -t %0 cat -
+set-environment -gF -t %0 R '#{pane_id}'
+show-environment -g R
+new-session -ds beta -c '/#{?session_name,tmp,usr}' cat -
+display-message -p -t beta: '#{session_path}|#{pane_start_path}'
+list-sessions -f '#{l:#{line}}' -F '#{line}:#{session_name}'
+list-sessions -f '#{S:#{command}}' -F '#{line}:#{session_name}'
+set-buffer auto
+set-buffer -b named value
+list-buffers -F '#{buffer_name}:#{S:#{buffer_name}}'

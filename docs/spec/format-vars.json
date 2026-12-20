@@ -1,0 +1,4189 @@
+[
+  {
+    "name": "<decimal-arg-index>",
+    "class": "E",
+    "needs": [
+      "runShellArgument"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-run-shell.c:142"
+  },
+  {
+    "name": "active_window_index",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3086",
+    "formula": "Index of s.curw, printed unsigned."
+  },
+  {
+    "name": "alternate_on",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1453"
+  },
+  {
+    "name": "alternate_saved_x",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1465"
+  },
+  {
+    "name": "alternate_saved_y",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1474"
+  },
+  {
+    "name": "argument_<n>",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:391"
+  },
+  {
+    "name": "arguments",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:386"
+  },
+  {
+    "name": "bracket_paste_flag",
+    "class": "C",
+    "needs": [
+      "pane",
+      "screen"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1483"
+  },
+  {
+    "name": "buffer_created",
+    "class": "A",
+    "needs": [
+      "pasteBuffer"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3454",
+    "formula": "pb.created, in epoch seconds."
+  },
+  {
+    "name": "buffer_full",
+    "class": "A",
+    "needs": [
+      "pasteBuffer"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1513",
+    "formula": "First min(pb.size, first NUL position) bytes of pb.data. Absent if data pointer is null."
+  },
+  {
+    "name": "buffer_mode_format",
+    "class": "E",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3529"
+  },
+  {
+    "name": "buffer_name",
+    "class": "A",
+    "needs": [
+      "pasteBuffer"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1495",
+    "formula": "pb.name."
+  },
+  {
+    "name": "buffer_sample",
+    "class": "A",
+    "needs": [
+      "pasteBuffer"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1504",
+    "formula": "Escape first min(pb.size,200) bytes with utf8_strvis and VIS_OCTAL/VIS_CSTYLE/VIS_TAB/VIS_NL. If size or escaped length exceeds 200, write three dots and NUL at byte offset 200. See paste sample rule below."
+  },
+  {
+    "name": "buffer_size",
+    "class": "A",
+    "needs": [
+      "pasteBuffer"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1528",
+    "formula": "pb.size in bytes, including any embedded NULs."
+  },
+  {
+    "name": "client",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/events.c:126"
+  },
+  {
+    "name": "client_activity",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3468"
+  },
+  {
+    "name": "client_cell_height",
+    "class": "D",
+    "needs": [
+      "client",
+      "startedTTY"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1541"
+  },
+  {
+    "name": "client_cell_width",
+    "class": "D",
+    "needs": [
+      "client",
+      "startedTTY"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1550"
+  },
+  {
+    "name": "client_colours",
+    "class": "D",
+    "needs": [
+      "client",
+      "startedTTY"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1559"
+  },
+  {
+    "name": "client_control_mode",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1586"
+  },
+  {
+    "name": "client_created",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3477"
+  },
+  {
+    "name": "client_discarded",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1598"
+  },
+  {
+    "name": "client_flags",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1607"
+  },
+  {
+    "name": "client_height",
+    "class": "D",
+    "needs": [
+      "client",
+      "startedTTY"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1616"
+  },
+  {
+    "name": "client_key_table",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1625"
+  },
+  {
+    "name": "client_last_session",
+    "class": "D",
+    "needs": [
+      "client",
+      "liveLastSession"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1634"
+  },
+  {
+    "name": "client_mode_format",
+    "class": "E",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3536"
+  },
+  {
+    "name": "client_name",
+    "class": "D",
+    "needs": [
+      "client",
+      "clientName"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1645"
+  },
+  {
+    "name": "client_pid",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:1654"
+  },
+  {
+    "name": "client_prefix",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1663"
+  },
+  {
+    "name": "client_readonly",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1678"
+  },
+  {
+    "name": "client_session",
+    "class": "D",
+    "needs": [
+      "client",
+      "clientSession"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1690"
+  },
+  {
+    "name": "client_termfeatures",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1699"
+  },
+  {
+    "name": "client_termname",
+    "class": "D",
+    "needs": [
+      "client",
+      "terminalName"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1708"
+  },
+  {
+    "name": "client_termtype",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1717"
+  },
+  {
+    "name": "client_theme",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1801"
+  },
+  {
+    "name": "client_tty",
+    "class": "D",
+    "needs": [
+      "client",
+      "clientTTYName"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1729"
+  },
+  {
+    "name": "client_uid",
+    "class": "D",
+    "needs": [
+      "client",
+      "peerUID"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:1738"
+  },
+  {
+    "name": "client_user",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1752"
+  },
+  {
+    "name": "client_utf8",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1771"
+  },
+  {
+    "name": "client_width",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1783"
+  },
+  {
+    "name": "client_written",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1792"
+  },
+  {
+    "name": "clipboard_invalid",
+    "class": "D",
+    "needs": [
+      "client",
+      "clientPreview"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-client.c:280"
+  },
+  {
+    "name": "command",
+    "class": "E",
+    "needs": [
+      "queueItem"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:300"
+  },
+  {
+    "name": "command_duration",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/input.c:3258"
+  },
+  {
+    "name": "command_end_time",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "epoch-text",
+    "source": "../.ref/tmux/input.c:3248"
+  },
+  {
+    "name": "command_list_alias",
+    "class": "E",
+    "needs": [
+      "commandEntry"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-commands.c:60"
+  },
+  {
+    "name": "command_list_name",
+    "class": "E",
+    "needs": [
+      "commandEntry"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-commands.c:55"
+  },
+  {
+    "name": "command_list_usage",
+    "class": "E",
+    "needs": [
+      "commandEntry"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-commands.c:65"
+  },
+  {
+    "name": "command_prompt",
+    "class": "D",
+    "needs": [
+      "promptOrStatusMessage"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/prompt.c:417"
+  },
+  {
+    "name": "command_start_time",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "epoch-text",
+    "source": "../.ref/tmux/input.c:3246"
+  },
+  {
+    "name": "command_status",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/input.c:3244"
+  },
+  {
+    "name": "config_files",
+    "class": "E",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1818"
+  },
+  {
+    "name": "copy_cursor_hyperlink",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-copy.c:1177"
+  },
+  {
+    "name": "copy_cursor_line",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-copy.c:1176"
+  },
+  {
+    "name": "copy_cursor_word",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-copy.c:1175"
+  },
+  {
+    "name": "copy_cursor_x",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1133"
+  },
+  {
+    "name": "copy_cursor_y",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1134"
+  },
+  {
+    "name": "copy_line_numbers",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1128"
+  },
+  {
+    "name": "copy_position",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window-copy.c:1126"
+  },
+  {
+    "name": "copy_position_limit",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window-copy.c:1127"
+  },
+  {
+    "name": "created_empty",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/spawn.c:102"
+  },
+  {
+    "name": "created_respawn",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/spawn.c:106"
+  },
+  {
+    "name": "current_file",
+    "class": "E",
+    "needs": [
+      "queueItem",
+      "configFile"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cfg.c:139"
+  },
+  {
+    "name": "current_mode",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:172"
+  },
+  {
+    "name": "cursor_blinking",
+    "class": "C",
+    "needs": [
+      "pane",
+      "screen"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1899"
+  },
+  {
+    "name": "cursor_character",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1279"
+  },
+  {
+    "name": "cursor_colour",
+    "class": "C",
+    "needs": [
+      "pane",
+      "screen"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1296"
+  },
+  {
+    "name": "cursor_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1838"
+  },
+  {
+    "name": "cursor_shape",
+    "class": "C",
+    "needs": [
+      "pane",
+      "screen"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1850"
+  },
+  {
+    "name": "cursor_very_visible",
+    "class": "C",
+    "needs": [
+      "pane",
+      "screen"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1869"
+  },
+  {
+    "name": "cursor_x",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1881"
+  },
+  {
+    "name": "cursor_y",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1890"
+  },
+  {
+    "name": "environ_hidden",
+    "class": "A",
+    "needs": [
+      "environLoopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5728",
+    "formula": "Entry's ENVIRON_HIDDEN bit."
+  },
+  {
+    "name": "environ_name",
+    "class": "A",
+    "needs": [
+      "environLoopRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:5721",
+    "formula": "Name of entry in selected environment."
+  },
+  {
+    "name": "environ_removed",
+    "class": "A",
+    "needs": [
+      "environLoopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5731",
+    "formula": "Entry has null value (removal marker)."
+  },
+  {
+    "name": "environ_value",
+    "class": "A",
+    "needs": [
+      "environLoopRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:5723",
+    "formula": "Value of entry, or empty for removal marker."
+  },
+  {
+    "name": "environment_hidden",
+    "class": "A",
+    "needs": [
+      "environmentRow",
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:1018",
+    "formula": "ENVIRON_HIDDEN bit."
+  },
+  {
+    "name": "environment_is_global",
+    "class": "A",
+    "needs": [
+      "environmentRow",
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:1009",
+    "formula": "Scope is global environment."
+  },
+  {
+    "name": "environment_name",
+    "class": "A",
+    "needs": [
+      "environmentRow",
+      "customizeRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:1017",
+    "formula": "Name of selected environment entry."
+  },
+  {
+    "name": "environment_removed",
+    "class": "A",
+    "needs": [
+      "environmentRow",
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:1020",
+    "formula": "Value is null."
+  },
+  {
+    "name": "environment_scope",
+    "class": "A",
+    "needs": [
+      "environmentRow",
+      "customizeRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:1012",
+    "formula": "session <session-name> for session environment, empty for global."
+  },
+  {
+    "name": "environment_value",
+    "class": "A",
+    "needs": [
+      "environmentRow",
+      "customizeRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:1026",
+    "formula": "Value or empty if null."
+  },
+  {
+    "name": "event",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/events.c:99"
+  },
+  {
+    "name": "exit_signal",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/server-fn.c:53"
+  },
+  {
+    "name": "exit_status",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/server-fn.c:51"
+  },
+  {
+    "name": "exit_success",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/server-fn.c:54"
+  },
+  {
+    "name": "flag_<c>",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:398"
+  },
+  {
+    "name": "flag_<c>_<n>",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:406"
+  },
+  {
+    "name": "group",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/session.c:585"
+  },
+  {
+    "name": "group_size",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/session.c:586"
+  },
+  {
+    "name": "height",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1737"
+  },
+  {
+    "name": "history_added",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1911"
+  },
+  {
+    "name": "history_all_bytes",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1024"
+  },
+  {
+    "name": "history_bytes",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:998"
+  },
+  {
+    "name": "history_collected",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1920"
+  },
+  {
+    "name": "history_generation",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1931"
+  },
+  {
+    "name": "history_limit",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1942"
+  },
+  {
+    "name": "history_size",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1951"
+  },
+  {
+    "name": "hook",
+    "class": "E",
+    "needs": [
+      "hookEvent"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/hooks.c:214"
+  },
+  {
+    "name": "hook_argument_<n>",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:391"
+  },
+  {
+    "name": "hook_arguments",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:386"
+  },
+  {
+    "name": "hook_client",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/events.c:126"
+  },
+  {
+    "name": "hook_command_duration",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/input.c:3258"
+  },
+  {
+    "name": "hook_command_end_time",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "epoch-text",
+    "source": "../.ref/tmux/input.c:3248"
+  },
+  {
+    "name": "hook_command_start_time",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "epoch-text",
+    "source": "../.ref/tmux/input.c:3246"
+  },
+  {
+    "name": "hook_command_status",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/input.c:3244"
+  },
+  {
+    "name": "hook_created_empty",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/spawn.c:102"
+  },
+  {
+    "name": "hook_created_respawn",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/spawn.c:106"
+  },
+  {
+    "name": "hook_current_mode",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:172"
+  },
+  {
+    "name": "hook_event",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/events.c:99"
+  },
+  {
+    "name": "hook_exit_signal",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/server-fn.c:53"
+  },
+  {
+    "name": "hook_exit_status",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/server-fn.c:51"
+  },
+  {
+    "name": "hook_exit_success",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/server-fn.c:54"
+  },
+  {
+    "name": "hook_fire_count",
+    "class": "E",
+    "needs": [
+      "hookRow"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-show-options.c:240"
+  },
+  {
+    "name": "hook_fire_time",
+    "class": "E",
+    "needs": [
+      "hookRow"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/cmd-show-options.c:245"
+  },
+  {
+    "name": "hook_flag_<c>",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:398"
+  },
+  {
+    "name": "hook_flag_<c>_<n>",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-queue.c:406"
+  },
+  {
+    "name": "hook_group",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/session.c:585"
+  },
+  {
+    "name": "hook_group_size",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/session.c:586"
+  },
+  {
+    "name": "hook_height",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1737"
+  },
+  {
+    "name": "hook_last",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/hooks.c:396"
+  },
+  {
+    "name": "hook_marked",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-select-pane.c:126"
+  },
+  {
+    "name": "hook_mode_entered",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window.c:175"
+  },
+  {
+    "name": "hook_monitor_format",
+    "class": "E",
+    "needs": [
+      "monitorRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-show-options.c:319"
+  },
+  {
+    "name": "hook_monitor_target",
+    "class": "E",
+    "needs": [
+      "monitorRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-show-options.c:318"
+  },
+  {
+    "name": "hook_new_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:113"
+  },
+  {
+    "name": "hook_new_pane",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:129"
+  },
+  {
+    "name": "hook_new_session",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/server-client.c:406"
+  },
+  {
+    "name": "hook_new_session_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/server-client.c:406"
+  },
+  {
+    "name": "hook_new_title",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/input.c:807"
+  },
+  {
+    "name": "hook_new_window",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:148"
+  },
+  {
+    "name": "hook_new_window_index",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window.c:153"
+  },
+  {
+    "name": "hook_new_window_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:148"
+  },
+  {
+    "name": "hook_old_height",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1739"
+  },
+  {
+    "name": "hook_old_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:112"
+  },
+  {
+    "name": "hook_old_pane",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:131"
+  },
+  {
+    "name": "hook_old_session",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/server-client.c:409"
+  },
+  {
+    "name": "hook_old_session_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/server-client.c:409"
+  },
+  {
+    "name": "hook_old_width",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1738"
+  },
+  {
+    "name": "hook_old_window",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:147"
+  },
+  {
+    "name": "hook_old_window_index",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window.c:150"
+  },
+  {
+    "name": "hook_old_window_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:147"
+  },
+  {
+    "name": "hook_pane",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/events.c:136"
+  },
+  {
+    "name": "hook_pane_command",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/spawn.c:93"
+  },
+  {
+    "name": "hook_pane_current_path",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/spawn.c:99"
+  },
+  {
+    "name": "hook_paste_buffer",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/paste.c:52"
+  },
+  {
+    "name": "hook_previous_mode",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:174"
+  },
+  {
+    "name": "hook_prompt_type",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:193"
+  },
+  {
+    "name": "hook_session",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/events.c:128"
+  },
+  {
+    "name": "hook_session_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/events.c:128"
+  },
+  {
+    "name": "hook_value",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/hooks.c:392"
+  },
+  {
+    "name": "hook_width",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1736"
+  },
+  {
+    "name": "hook_window",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/events.c:130"
+  },
+  {
+    "name": "hook_window_index",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/events.c:132"
+  },
+  {
+    "name": "hook_window_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/events.c:130"
+  },
+  {
+    "name": "host",
+    "class": "B",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:537"
+  },
+  {
+    "name": "host_short",
+    "class": "B",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:548"
+  },
+  {
+    "name": "insert_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1960"
+  },
+  {
+    "name": "is_environment",
+    "class": "E",
+    "needs": [
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:911"
+  },
+  {
+    "name": "is_inside",
+    "class": "E",
+    "needs": [
+      "borderDraw"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-border.c:43"
+  },
+  {
+    "name": "is_key",
+    "class": "E",
+    "needs": [
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:910"
+  },
+  {
+    "name": "is_option",
+    "class": "E",
+    "needs": [
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:909"
+  },
+  {
+    "name": "is_outside",
+    "class": "E",
+    "needs": [
+      "borderDraw"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-border.c:44"
+  },
+  {
+    "name": "key",
+    "class": "E",
+    "needs": [
+      "customizeRow",
+      "keyBinding"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:921"
+  },
+  {
+    "name": "key_command",
+    "class": "E",
+    "needs": [
+      "keyBinding"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-keys.c:162"
+  },
+  {
+    "name": "key_has_repeat",
+    "class": "E",
+    "needs": [
+      "listKeys"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-list-keys.c:237"
+  },
+  {
+    "name": "key_note",
+    "class": "E",
+    "needs": [
+      "keyBinding"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-keys.c:151"
+  },
+  {
+    "name": "key_prefix",
+    "class": "E",
+    "needs": [
+      "listKeys"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-keys.c:155"
+  },
+  {
+    "name": "key_repeat",
+    "class": "E",
+    "needs": [
+      "keyBinding"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-list-keys.c:146"
+  },
+  {
+    "name": "key_string",
+    "class": "E",
+    "needs": [
+      "keyBinding"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-keys.c:158"
+  },
+  {
+    "name": "key_string_width",
+    "class": "E",
+    "needs": [
+      "listKeys"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-list-keys.c:238"
+  },
+  {
+    "name": "key_table",
+    "class": "E",
+    "needs": [
+      "keyBinding"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-list-keys.c:156"
+  },
+  {
+    "name": "key_table_width",
+    "class": "E",
+    "needs": [
+      "listKeys"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-list-keys.c:239"
+  },
+  {
+    "name": "keypad_cursor_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1972"
+  },
+  {
+    "name": "keypad_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1984"
+  },
+  {
+    "name": "last",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/hooks.c:396"
+  },
+  {
+    "name": "last_window_index",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3095",
+    "formula": "Maximum index among s's winlinks."
+  },
+  {
+    "name": "line",
+    "class": "E",
+    "needs": [
+      "listRow"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-list-clients.c:89"
+  },
+  {
+    "name": "loop_index",
+    "class": "A",
+    "needs": [
+      "loopRow"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:5268",
+    "formula": "Zero-based visit index in sorted session/window/pane/client traversal, option traversal flattened by array item, or selected environment traversal."
+  },
+  {
+    "name": "loop_last_flag",
+    "class": "A",
+    "needs": [
+      "loopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5269",
+    "formula": "True for i == n-1 in sorted loops, for no next entry in environment loops, and in option loops if both the next option and the next array item are absent."
+  },
+  {
+    "name": "marked",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-select-pane.c:126"
+  },
+  {
+    "name": "message",
+    "class": "D",
+    "needs": [
+      "promptOrStatusMessage"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/prompt.c:430"
+  },
+  {
+    "name": "message_number",
+    "class": "E",
+    "needs": [
+      "messageRow"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-show-messages.c:97"
+  },
+  {
+    "name": "message_text",
+    "class": "E",
+    "needs": [
+      "messageRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-show-messages.c:96"
+  },
+  {
+    "name": "message_time",
+    "class": "E",
+    "needs": [
+      "messageRow"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/cmd-show-messages.c:98"
+  },
+  {
+    "name": "mode_entered",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window.c:175"
+  },
+  {
+    "name": "mode_tree_branch",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:897"
+  },
+  {
+    "name": "mode_tree_expanded",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:914"
+  },
+  {
+    "name": "mode_tree_flat",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:915"
+  },
+  {
+    "name": "mode_tree_has_children",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:910"
+  },
+  {
+    "name": "mode_tree_key",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/mode-tree.c:890"
+  },
+  {
+    "name": "mode_tree_key_width",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/mode-tree.c:893"
+  },
+  {
+    "name": "mode_tree_last",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:913"
+  },
+  {
+    "name": "mode_tree_parent_last",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:898"
+  },
+  {
+    "name": "mode_tree_repeat",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/mode-tree.c:896"
+  },
+  {
+    "name": "mode_tree_selected",
+    "class": "E",
+    "needs": [
+      "modeTreeLine"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/mode-tree.c:894"
+  },
+  {
+    "name": "mouse_all_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1996"
+  },
+  {
+    "name": "mouse_any_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2008"
+  },
+  {
+    "name": "mouse_button_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2020"
+  },
+  {
+    "name": "mouse_hyperlink",
+    "class": "C",
+    "needs": [
+      "mouseEvent",
+      "hitPane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1335"
+  },
+  {
+    "name": "mouse_line",
+    "class": "C",
+    "needs": [
+      "mouseEvent",
+      "hitPane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1360"
+  },
+  {
+    "name": "mouse_pane",
+    "class": "E",
+    "needs": [
+      "mouseEvent",
+      "hitPane"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/format.c:2032"
+  },
+  {
+    "name": "mouse_sgr_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2047"
+  },
+  {
+    "name": "mouse_standard_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2059"
+  },
+  {
+    "name": "mouse_status_line",
+    "class": "D",
+    "needs": [
+      "mouseEvent",
+      "client",
+      "startedTTY"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1385"
+  },
+  {
+    "name": "mouse_status_range",
+    "class": "D",
+    "needs": [
+      "mouseEvent",
+      "client",
+      "startedTTY"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1408"
+  },
+  {
+    "name": "mouse_utf8_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2071"
+  },
+  {
+    "name": "mouse_word",
+    "class": "C",
+    "needs": [
+      "mouseEvent",
+      "hitPane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1310"
+  },
+  {
+    "name": "mouse_x",
+    "class": "E",
+    "needs": [
+      "mouseEvent"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2083"
+  },
+  {
+    "name": "mouse_y",
+    "class": "E",
+    "needs": [
+      "mouseEvent"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2104"
+  },
+  {
+    "name": "new_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:113"
+  },
+  {
+    "name": "new_pane",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:129"
+  },
+  {
+    "name": "new_session",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/server-client.c:406"
+  },
+  {
+    "name": "new_session_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/server-client.c:406"
+  },
+  {
+    "name": "new_title",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/input.c:807"
+  },
+  {
+    "name": "new_window",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:148"
+  },
+  {
+    "name": "new_window_index",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window.c:153"
+  },
+  {
+    "name": "new_window_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:148"
+  },
+  {
+    "name": "next_@<option>",
+    "class": "A",
+    "needs": [
+      "windowLoopRow",
+      "nextWinlink",
+      "option"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:5340",
+    "formula": "Numeric-mode rendering of next sorted window's locally stored user option."
+  },
+  {
+    "name": "next_session_id",
+    "class": "A",
+    "needs": [
+      "server"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/format.c:2125",
+    "formula": "Dollar sign followed by the server's next_session_id counter, even when there are no sessions."
+  },
+  {
+    "name": "next_window_active",
+    "class": "A",
+    "needs": [
+      "windowLoopRow",
+      "nextWinlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5331",
+    "formula": "Next sorted winlink is the session current link."
+  },
+  {
+    "name": "next_window_index",
+    "class": "A",
+    "needs": [
+      "windowLoopRow",
+      "nextWinlink"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:5327",
+    "formula": "Unsigned index of next sorted winlink."
+  },
+  {
+    "name": "notes_only",
+    "class": "E",
+    "needs": [
+      "listKeys"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-list-keys.c:236"
+  },
+  {
+    "name": "old_height",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1739"
+  },
+  {
+    "name": "old_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:112"
+  },
+  {
+    "name": "old_pane",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:131"
+  },
+  {
+    "name": "old_session",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/server-client.c:409"
+  },
+  {
+    "name": "old_session_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/server-client.c:409"
+  },
+  {
+    "name": "old_width",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1738"
+  },
+  {
+    "name": "old_window",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/window.c:147"
+  },
+  {
+    "name": "old_window_index",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window.c:150"
+  },
+  {
+    "name": "old_window_name",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:147"
+  },
+  {
+    "name": "option_array_count",
+    "class": "A",
+    "needs": [
+      "optionLoopRow"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:5520",
+    "formula": "Number of entries in the array, or zero for a scalar or empty array."
+  },
+  {
+    "name": "option_array_first",
+    "class": "A",
+    "needs": [
+      "optionLoopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5518",
+    "formula": "True at first array item and for the single empty-array row, false on scalars."
+  },
+  {
+    "name": "option_array_index",
+    "class": "A",
+    "needs": [
+      "optionLoopRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:5517",
+    "formula": "Same as option_array_key, including textual indices. Empty without an item."
+  },
+  {
+    "name": "option_array_key",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-show-options.c:249",
+    "formula": "Array item key as stored or supplied canonicalized key, or empty if no key."
+  },
+  {
+    "name": "option_array_last",
+    "class": "A",
+    "needs": [
+      "optionLoopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5519",
+    "formula": "True at last array item and for the single empty-array row, false on scalars."
+  },
+  {
+    "name": "option_has_array_key",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:250",
+    "formula": "Show row has nonnull array selector. Zero for monitor row."
+  },
+  {
+    "name": "option_has_value",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:237",
+    "formula": "Show row has value unless it represents an empty array with no explicit selector. Missing explicit array key still yields 1."
+  },
+  {
+    "name": "option_is_array",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:233",
+    "formula": "Entry is an array (also true for array item rows), zero for monitor show row."
+  },
+  {
+    "name": "option_is_global",
+    "class": "A",
+    "needs": [
+      "optionRow",
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:720",
+    "formula": "Owner scope is server, global session or global window."
+  },
+  {
+    "name": "option_is_hook",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:235",
+    "formula": "Catalog hook flag, or 0 if no row. Hook monitor show row forces 1."
+  },
+  {
+    "name": "option_is_monitor",
+    "class": "E",
+    "needs": [
+      "optionRow",
+      "customizeRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-customize.c:723"
+  },
+  {
+    "name": "option_is_parent",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:232",
+    "formula": "Show row found via ancestor fallback rather than local lookup, with named unkeyed empty-array and monitor rows forced to 0."
+  },
+  {
+    "name": "option_is_string",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:234",
+    "formula": "Option entry has no table row or its base type is STRING. The monitor row forces 1."
+  },
+  {
+    "name": "option_is_user",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/cmd-show-options.c:236",
+    "formula": "No catalog row for option. The hook monitor show row forces 1."
+  },
+  {
+    "name": "option_monitor",
+    "class": "E",
+    "needs": [
+      "optionRow",
+      "customizeRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:737"
+  },
+  {
+    "name": "option_name",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-show-options.c:229",
+    "formula": "Stored entry name. The customize array child appends [key]."
+  },
+  {
+    "name": "option_scope",
+    "class": "A",
+    "needs": [
+      "optionRow",
+      "customizeRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:726",
+    "formula": "pane <pane-index>, session <session-name>, or window <link-index> for those local scopes, otherwise empty."
+  },
+  {
+    "name": "option_unit",
+    "class": "A",
+    "needs": [
+      "optionRow",
+      "customizeRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-customize.c:730",
+    "formula": "Option table unit or empty when missing."
+  },
+  {
+    "name": "option_value",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/cmd-show-options.c:230",
+    "formula": "Entry or item via options_to_string with numeric=0. Empty show row for no array items. Monitor row uses monitor serialization. Customize array parent does not assign it."
+  },
+  {
+    "name": "option_value_only",
+    "class": "A",
+    "needs": [
+      "optionRow"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-show-options.c:231",
+    "formula": "Occurrence count of -v in the show command, zero for hook monitor row."
+  },
+  {
+    "name": "origin_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2132"
+  },
+  {
+    "name": "pane",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/events.c:136"
+  },
+  {
+    "name": "pane_active",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2210",
+    "formula": "wp is the active pane of wp.window."
+  },
+  {
+    "name": "pane_at_bottom",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1257",
+    "formula": "wp.yoff + wp.sy equals wp.window.sy minus 1 for effective bottom pane status, otherwise wp.window.sy."
+  },
+  {
+    "name": "pane_at_left",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2222",
+    "formula": "wp.xoff equals zero."
+  },
+  {
+    "name": "pane_at_right",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2234",
+    "formula": "wp.xoff + wp.sx equals wp.window.sx."
+  },
+  {
+    "name": "pane_at_top",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1237",
+    "formula": "wp.yoff equals 1 for effective top pane status, otherwise zero."
+  },
+  {
+    "name": "pane_bg",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "colour",
+    "source": "../.ref/tmux/format.c:1132"
+  },
+  {
+    "name": "pane_bottom",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2246",
+    "formula": "wp.yoff + wp.sy - 1, signed inclusive edge."
+  },
+  {
+    "name": "pane_command",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/spawn.c:93"
+  },
+  {
+    "name": "pane_command_duration",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2400"
+  },
+  {
+    "name": "pane_command_end_time",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:2374"
+  },
+  {
+    "name": "pane_command_running",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2389"
+  },
+  {
+    "name": "pane_command_start_time",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:2359"
+  },
+  {
+    "name": "pane_command_status",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2418"
+  },
+  {
+    "name": "pane_current_command",
+    "class": "C",
+    "needs": [
+      "pane",
+      "configuredShell"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:958"
+  },
+  {
+    "name": "pane_current_path",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:982"
+  },
+  {
+    "name": "pane_dead",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2257"
+  },
+  {
+    "name": "pane_dead_signal",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2271"
+  },
+  {
+    "name": "pane_dead_status",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2288"
+  },
+  {
+    "name": "pane_dead_time",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:2302"
+  },
+  {
+    "name": "pane_fg",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "colour",
+    "source": "../.ref/tmux/format.c:1081"
+  },
+  {
+    "name": "pane_flags",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1095",
+    "formula": "Concatenate in order * if active, - if head of last_panes, Z if PANE_ZOOMED, F if currently floating, A if PANE_FLOATOVERZOOM, O if modal."
+  },
+  {
+    "name": "pane_floating_flag",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1104",
+    "formula": "wp has a live layout_cell and its LAYOUT_CELL_FLOATING bit is set."
+  },
+  {
+    "name": "pane_format",
+    "class": "A",
+    "needs": [
+      "formatType"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2429",
+    "formula": "Original format_defaults type equals PANE."
+  },
+  {
+    "name": "pane_height",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2438",
+    "formula": "wp.sy, live post-decoration content height."
+  },
+  {
+    "name": "pane_id",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/format.c:2447",
+    "formula": "Percent sign followed by wp.id."
+  },
+  {
+    "name": "pane_in_mode",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:1219"
+  },
+  {
+    "name": "pane_index",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2456",
+    "formula": "Effective pane-base-index of wp.window plus zero-based position of wp in its window's pane queue, including floats. Absent if not in queue."
+  },
+  {
+    "name": "pane_input_off",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2467",
+    "formula": "PANE_INPUTOFF bit of wp.flags."
+  },
+  {
+    "name": "pane_key_mode",
+    "class": "C",
+    "needs": [
+      "pane",
+      "screen"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2491"
+  },
+  {
+    "name": "pane_last",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2508",
+    "formula": "wp is head of wp.window.last_panes."
+  },
+  {
+    "name": "pane_last_output_time",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:2316"
+  },
+  {
+    "name": "pane_last_prompt_time",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:2344"
+  },
+  {
+    "name": "pane_left",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2520",
+    "formula": "wp.xoff."
+  },
+  {
+    "name": "pane_marked",
+    "class": "A",
+    "needs": [
+      "pane",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2529",
+    "formula": "Marked target is valid and its pane is wp."
+  },
+  {
+    "name": "pane_marked_set",
+    "class": "A",
+    "needs": [
+      "pane",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2541",
+    "formula": "Marked target is valid, regardless of whether wp is marked."
+  },
+  {
+    "name": "pane_modal_flag",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:1118",
+    "formula": "wp is wp.window.modal."
+  },
+  {
+    "name": "pane_mode",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2553"
+  },
+  {
+    "name": "pane_output_generation",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2331"
+  },
+  {
+    "name": "pane_path",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2568"
+  },
+  {
+    "name": "pane_pb_progress",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2612"
+  },
+  {
+    "name": "pane_pb_state",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2623"
+  },
+  {
+    "name": "pane_pid",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2580"
+  },
+  {
+    "name": "pane_pipe",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2589",
+    "formula": "wp.pipe_fd != -1, i.e. tmux has an open pipe for wp."
+  },
+  {
+    "name": "pane_pipe_pid",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2601"
+  },
+  {
+    "name": "pane_private_modes",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2156"
+  },
+  {
+    "name": "pane_right",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2644",
+    "formula": "wp.xoff + wp.sx - 1, signed inclusive edge."
+  },
+  {
+    "name": "pane_search_string",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2655"
+  },
+  {
+    "name": "pane_start_command",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:901",
+    "formula": "Map command parser args_escape over stored spawn argv and join with one ASCII space. Empty for no arguments."
+  },
+  {
+    "name": "pane_start_command_list",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:913",
+    "formula": "Single-quote each stored argv element, encoding an embedded single quote as the four bytes quote, backslash, quote, quote. Join with ASCII space. Empty for no arguments."
+  },
+  {
+    "name": "pane_start_path",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:944",
+    "formula": "wp.cwd, the stored spawn directory, or present empty bytes if null."
+  },
+  {
+    "name": "pane_synchronized",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2667",
+    "formula": "Effective synchronize-panes number from wp.options is nonzero."
+  },
+  {
+    "name": "pane_tabs",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1051"
+  },
+  {
+    "name": "pane_title",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2679"
+  },
+  {
+    "name": "pane_top",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2688",
+    "formula": "wp.yoff."
+  },
+  {
+    "name": "pane_tty",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2697"
+  },
+  {
+    "name": "pane_unseen_changes",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2479"
+  },
+  {
+    "name": "pane_unzoomed_height",
+    "class": "A",
+    "needs": [
+      "pane",
+      "layoutCell"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2706",
+    "formula": "Select saved cell else live and saved root else live. Start with cell.sy. Subtract 1 only for a nonfloating cell, root present, horizontal border predicate true and cell.sy > 1. Use window status for saved nonfloating cell, effective pane status otherwise."
+  },
+  {
+    "name": "pane_unzoomed_width",
+    "class": "A",
+    "needs": [
+      "pane",
+      "layoutCell"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2744",
+    "formula": "Select saved cell else live. Start with cell.sx. For saved cell reserve iff base isn't alternate and window scrollbar state is ALWAYS. For live cell use live reserve predicate. If reserving, max(1, cell.sx - max(1,style.width) - max(0,style.pad))."
+  },
+  {
+    "name": "pane_width",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2782",
+    "formula": "wp.sx, live post-decoration content width."
+  },
+  {
+    "name": "pane_x",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2791",
+    "formula": "wp.xoff."
+  },
+  {
+    "name": "pane_y",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:2800",
+    "formula": "wp.yoff."
+  },
+  {
+    "name": "pane_z",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2809",
+    "formula": "Number of currently floating entries before wp in wp.window.z_index plus 1 if wp is currently nonfloating. Absent if wp missing from z-index queue."
+  },
+  {
+    "name": "pane_zoomed_flag",
+    "class": "A",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2820",
+    "formula": "PANE_ZOOMED bit, distinct from window zoom bit."
+  },
+  {
+    "name": "paste_buffer",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/paste.c:52"
+  },
+  {
+    "name": "pid",
+    "class": "B",
+    "needs": [],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:561"
+  },
+  {
+    "name": "popup_centre_x",
+    "class": "E",
+    "needs": [
+      "popupPlacement"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:186"
+  },
+  {
+    "name": "popup_centre_y",
+    "class": "E",
+    "needs": [
+      "popupPlacement"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:191"
+  },
+  {
+    "name": "popup_height",
+    "class": "E",
+    "needs": [
+      "popupPlacement"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:181"
+  },
+  {
+    "name": "popup_last_x",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:130"
+  },
+  {
+    "name": "popup_last_y",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:131"
+  },
+  {
+    "name": "popup_mouse_bottom",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "mouseEvent"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:215"
+  },
+  {
+    "name": "popup_mouse_centre_x",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "mouseEvent"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:199"
+  },
+  {
+    "name": "popup_mouse_centre_y",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "mouseEvent"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:204"
+  },
+  {
+    "name": "popup_mouse_top",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "mouseEvent"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:210"
+  },
+  {
+    "name": "popup_mouse_x",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "mouseEvent"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:125"
+  },
+  {
+    "name": "popup_mouse_y",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "mouseEvent"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:126"
+  },
+  {
+    "name": "popup_pane_bottom",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:227"
+  },
+  {
+    "name": "popup_pane_left",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:228"
+  },
+  {
+    "name": "popup_pane_right",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:231"
+  },
+  {
+    "name": "popup_pane_top",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "pane"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/cmd-display-menu.c:224"
+  },
+  {
+    "name": "popup_status_line_y",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "statusLine"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:171"
+  },
+  {
+    "name": "popup_width",
+    "class": "E",
+    "needs": [
+      "popupPlacement"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:180"
+  },
+  {
+    "name": "popup_window_status_line_x",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "statusRange"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:159"
+  },
+  {
+    "name": "popup_window_status_line_y",
+    "class": "E",
+    "needs": [
+      "popupPlacement",
+      "statusRange"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/cmd-display-menu.c:162"
+  },
+  {
+    "name": "prev_@<option>",
+    "class": "A",
+    "needs": [
+      "windowLoopRow",
+      "previousWinlink",
+      "option"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:5340",
+    "formula": "Numeric-mode rendering of previous sorted window's locally stored user option."
+  },
+  {
+    "name": "prev_window_active",
+    "class": "A",
+    "needs": [
+      "windowLoopRow",
+      "previousWinlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5331",
+    "formula": "Previous sorted winlink is the session current link."
+  },
+  {
+    "name": "prev_window_index",
+    "class": "A",
+    "needs": [
+      "windowLoopRow",
+      "previousWinlink"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:5327",
+    "formula": "Unsigned index of previous sorted winlink."
+  },
+  {
+    "name": "previous_mode",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window.c:174"
+  },
+  {
+    "name": "prompt_flags",
+    "class": "D",
+    "needs": [
+      "prompt"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/prompt.c:414"
+  },
+  {
+    "name": "prompt_input",
+    "class": "D",
+    "needs": [
+      "prompt"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/prompt.c:411"
+  },
+  {
+    "name": "prompt_type",
+    "class": "D",
+    "needs": [
+      "prompt"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/prompt.c:415"
+  },
+  {
+    "name": "rectangle_toggle",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1131"
+  },
+  {
+    "name": "refresh_active",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1130"
+  },
+  {
+    "name": "scroll_position",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1118"
+  },
+  {
+    "name": "scroll_region_lower",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2834"
+  },
+  {
+    "name": "scroll_region_upper",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2843"
+  },
+  {
+    "name": "search_count",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1170"
+  },
+  {
+    "name": "search_count_partial",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1171"
+  },
+  {
+    "name": "search_match",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-copy.c:1173"
+  },
+  {
+    "name": "search_present",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1167"
+  },
+  {
+    "name": "search_timed_out",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1168"
+  },
+  {
+    "name": "selection_active",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1143"
+  },
+  {
+    "name": "selection_end_x",
+    "class": "C",
+    "needs": [
+      "copyMode",
+      "selection"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1139"
+  },
+  {
+    "name": "selection_end_y",
+    "class": "C",
+    "needs": [
+      "copyMode",
+      "selection"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1140"
+  },
+  {
+    "name": "selection_mode",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/window-copy.c:1157"
+  },
+  {
+    "name": "selection_present",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/window-copy.c:1147"
+  },
+  {
+    "name": "selection_start_x",
+    "class": "C",
+    "needs": [
+      "copyMode",
+      "selection"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1137"
+  },
+  {
+    "name": "selection_start_y",
+    "class": "C",
+    "needs": [
+      "copyMode",
+      "selection"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/window-copy.c:1138"
+  },
+  {
+    "name": "server_sessions",
+    "class": "A",
+    "needs": [
+      "server"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2852",
+    "formula": "Number of entries in server sessions tree."
+  },
+  {
+    "name": "session",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/events.c:128"
+  },
+  {
+    "name": "session_active",
+    "class": "D",
+    "needs": [
+      "session",
+      "client"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2864"
+  },
+  {
+    "name": "session_activity",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3486",
+    "formula": "s.activity_time.tv_sec."
+  },
+  {
+    "name": "session_activity_flag",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2876",
+    "formula": "Any winlink in s has WINLINK_ACTIVITY."
+  },
+  {
+    "name": "session_alert",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:602",
+    "formula": "Visit s's links in ascending index. Per link visit activity #, bell !, silence ~ in that order. Append each symbol once, on its first occurrence across all visited links."
+  },
+  {
+    "name": "session_alerts",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:634",
+    "formula": "For each ascending-index link with any alert, append unsigned index followed by its # ! ~ bits in that order without spaces. Join with commas, truncate to 1023 bytes."
+  },
+  {
+    "name": "session_attached",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2924",
+    "formula": "s.attached stored count."
+  },
+  {
+    "name": "session_attached_list",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:571",
+    "formula": "Names of clients whose session is s, in server client queue order, joined with commas. Absent if generated byte length is zero."
+  },
+  {
+    "name": "session_bell_flag",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2892",
+    "formula": "Any winlink in s has WINLINK_BELL."
+  },
+  {
+    "name": "session_created",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3495",
+    "formula": "s.creation_time.tv_sec."
+  },
+  {
+    "name": "session_format",
+    "class": "A",
+    "needs": [
+      "formatType"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2933",
+    "formula": "Original format_defaults type equals SESSION."
+  },
+  {
+    "name": "session_group",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:2942",
+    "formula": "Name of group containing s, absent if ungrouped."
+  },
+  {
+    "name": "session_group_attached",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2953",
+    "formula": "Sum of attached counts in s's group, absent if ungrouped."
+  },
+  {
+    "name": "session_group_attached_list",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1179",
+    "formula": "Client names in server client queue order whose session is a member of s's group. Join by commas, absent if ungrouped or generated length zero."
+  },
+  {
+    "name": "session_group_list",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:1146",
+    "formula": "Group member names in the group's queue order, joined by commas. Absent if ungrouped or generated length zero."
+  },
+  {
+    "name": "session_group_many_attached",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2964",
+    "formula": "Sum of group members' attached counts > 1, absent if ungrouped."
+  },
+  {
+    "name": "session_group_size",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:2978",
+    "formula": "Count of member queue of s's group, absent if ungrouped."
+  },
+  {
+    "name": "session_grouped",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2989",
+    "formula": "A group containing s exists."
+  },
+  {
+    "name": "session_id",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/format.c:3001",
+    "formula": "Dollar sign followed by s.id."
+  },
+  {
+    "name": "session_last_attached",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3504",
+    "formula": "s.last_attached_time.tv_sec."
+  },
+  {
+    "name": "session_many_attached",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3010",
+    "formula": "s.attached > 1."
+  },
+  {
+    "name": "session_marked",
+    "class": "A",
+    "needs": [
+      "session",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3022",
+    "formula": "Marked target is valid and its session is s."
+  },
+  {
+    "name": "session_name",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3034",
+    "formula": "s.name."
+  },
+  {
+    "name": "session_path",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3043",
+    "formula": "s.cwd."
+  },
+  {
+    "name": "session_silence_flag",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2908",
+    "formula": "Any winlink in s has WINLINK_SILENCE."
+  },
+  {
+    "name": "session_stack",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:664",
+    "formula": "Unsigned curw index followed by each unsigned index in s.lastw queue order, comma separated, truncated to 1023 bytes."
+  },
+  {
+    "name": "session_windows",
+    "class": "A",
+    "needs": [
+      "session"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3052",
+    "formula": "Count of s's link entries."
+  },
+  {
+    "name": "sixel_support",
+    "class": "B",
+    "needs": [],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3075"
+  },
+  {
+    "name": "socket_path",
+    "class": "B",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3061"
+  },
+  {
+    "name": "start_time",
+    "class": "B",
+    "needs": [],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3513"
+  },
+  {
+    "name": "synchronized_output_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:2144"
+  },
+  {
+    "name": "top_line_time",
+    "class": "C",
+    "needs": [
+      "copyMode"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window-copy.c:1116"
+  },
+  {
+    "name": "tree_mode_format",
+    "class": "E",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3543"
+  },
+  {
+    "name": "uid",
+    "class": "B",
+    "needs": [],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:3550"
+  },
+  {
+    "name": "user",
+    "class": "B",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3557"
+  },
+  {
+    "name": "value",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/hooks.c:392"
+  },
+  {
+    "name": "version",
+    "class": "B",
+    "needs": [],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3068"
+  },
+  {
+    "name": "width",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/window.c:1736"
+  },
+  {
+    "name": "window",
+    "class": "E",
+    "needs": [
+      "eventPayload"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/events.c:130"
+  },
+  {
+    "name": "window_active",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3108",
+    "formula": "wl is wl.session.curw."
+  },
+  {
+    "name": "window_active_clients",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:795",
+    "formula": "Count clients with a session whose current link's window equals wl.window."
+  },
+  {
+    "name": "window_active_clients_list",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:822",
+    "formula": "Names of clients with a session whose current link's window equals wl.window, in client queue order, commas. Absent if generated length zero."
+  },
+  {
+    "name": "window_active_sessions",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:741",
+    "formula": "Count links in wl.window.winlinks for which link.session.curw equals that link."
+  },
+  {
+    "name": "window_active_sessions_list",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:763",
+    "formula": "Session names from links in wl.window.winlinks that are current in their own session, in window reverse-link queue order, commas. Absent if generated length zero."
+  },
+  {
+    "name": "window_activity",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "time",
+    "source": "../.ref/tmux/format.c:3520",
+    "formula": "w.activity_time.tv_sec."
+  },
+  {
+    "name": "window_activity_flag",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3120",
+    "formula": "WINLINK_ACTIVITY bit of wl.flags."
+  },
+  {
+    "name": "window_after_active",
+    "class": "A",
+    "needs": [
+      "windowLoopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5396",
+    "formula": "There is a previous sorted link and it is the session's current link."
+  },
+  {
+    "name": "window_before_active",
+    "class": "A",
+    "needs": [
+      "windowLoopRow"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:5400",
+    "formula": "There is a next sorted link and it is the session's current link."
+  },
+  {
+    "name": "window_bell_flag",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3132",
+    "formula": "WINLINK_BELL bit of wl.flags."
+  },
+  {
+    "name": "window_bigger",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3144"
+  },
+  {
+    "name": "window_cell_height",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3158",
+    "formula": "w.ypixel, stored cell height in pixels."
+  },
+  {
+    "name": "window_cell_width",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3167",
+    "formula": "w.xpixel, stored cell width in pixels."
+  },
+  {
+    "name": "window_end_flag",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3176",
+    "formula": "wl is maximum-index link of wl.session."
+  },
+  {
+    "name": "window_flags",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3188",
+    "formula": "Concatenate ## for activity, ! for bell, ~ for silence, * for current link, - for head of last-window queue, M for valid marked link, O for modal pane, Z for window zoom, in that order."
+  },
+  {
+    "name": "window_format",
+    "class": "A",
+    "needs": [
+      "formatType"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3197",
+    "formula": "Original format_defaults type equals WINDOW."
+  },
+  {
+    "name": "window_height",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3206",
+    "formula": "w.sy."
+  },
+  {
+    "name": "window_id",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/format.c:3228",
+    "formula": "At sign followed by w.id."
+  },
+  {
+    "name": "window_index",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "int",
+    "source": "../.ref/tmux/format.c:3237",
+    "formula": "wl.idx."
+  },
+  {
+    "name": "window_last_flag",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3246",
+    "formula": "wl is head of wl.session.lastw."
+  },
+  {
+    "name": "window_layout",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "layout",
+    "source": "../.ref/tmux/format.c:859",
+    "formula": "Serialize saved layout root if present, otherwise live root. Use legacy V1 only for a creation client in control mode without CLIENT_CONTROL_NEWLAYOUTS, otherwise compact V2 JSON. See layout rule."
+  },
+  {
+    "name": "window_linked",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3258",
+    "formula": "At least two links anywhere refer to wl.window, including multiple links in the same session."
+  },
+  {
+    "name": "window_linked_sessions",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3281",
+    "formula": "Count one per group whose first member has a link to wl.window, plus one per ungrouped session with such a link."
+  },
+  {
+    "name": "window_linked_sessions_list",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:711",
+    "formula": "Session names of all wl.window.winlinks in reverse-link queue order, commas, duplicates kept. Absent if generated length zero."
+  },
+  {
+    "name": "window_manual_height",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3215",
+    "formula": "w.manual_sy if effective window-size is manual, otherwise present empty bytes."
+  },
+  {
+    "name": "window_manual_width",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3417",
+    "formula": "w.manual_sx if effective window-size is manual, otherwise present empty bytes."
+  },
+  {
+    "name": "window_marked_flag",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3308",
+    "formula": "Marked target is valid and its winlink is wl."
+  },
+  {
+    "name": "window_modal_pane",
+    "class": "A",
+    "needs": [
+      "window",
+      "modalPane"
+    ],
+    "type": "id",
+    "source": "../.ref/tmux/format.c:3320",
+    "formula": "Percent sign followed by w.modal.id."
+  },
+  {
+    "name": "window_name",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3329",
+    "formula": "w.name."
+  },
+  {
+    "name": "window_offset_x",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3338"
+  },
+  {
+    "name": "window_offset_y",
+    "class": "D",
+    "needs": [
+      "client"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3352"
+  },
+  {
+    "name": "window_panes",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3366",
+    "formula": "Number of panes in w.panes, including floats and hidden panes."
+  },
+  {
+    "name": "window_raw_flags",
+    "class": "A",
+    "needs": [
+      "winlink",
+      "server"
+    ],
+    "type": "bytes",
+    "source": "../.ref/tmux/format.c:3375",
+    "formula": "Same as window_flags with exactly one # for activity."
+  },
+  {
+    "name": "window_silence_flag",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3384",
+    "formula": "WINLINK_SILENCE bit of wl.flags."
+  },
+  {
+    "name": "window_stack_index",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:686",
+    "formula": "One-based position of wl in wl.session.lastw, else 0."
+  },
+  {
+    "name": "window_start_flag",
+    "class": "A",
+    "needs": [
+      "winlink"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3396",
+    "formula": "wl is minimum-index link of wl.session."
+  },
+  {
+    "name": "window_visible_layout",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "layout",
+    "source": "../.ref/tmux/format.c:883",
+    "formula": "Serialize only live layout root. Use legacy V1 only for a creation client in control mode without CLIENT_CONTROL_NEWLAYOUTS, otherwise compact V2 JSON. See layout rule."
+  },
+  {
+    "name": "window_width",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "uint",
+    "source": "../.ref/tmux/format.c:3408",
+    "formula": "w.sx."
+  },
+  {
+    "name": "window_zoomed_flag",
+    "class": "A",
+    "needs": [
+      "window"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3430",
+    "formula": "WINDOW_ZOOMED bit of w.flags."
+  },
+  {
+    "name": "wrap_flag",
+    "class": "C",
+    "needs": [
+      "pane"
+    ],
+    "type": "bool",
+    "source": "../.ref/tmux/format.c:3442"
+  }
+]

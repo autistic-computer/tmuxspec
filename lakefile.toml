@@ -1,0 +1,57 @@
+name = "tmuxspec"
+version = "0.1.0"
+defaultTargets = ["Tmuxspec", "tmuxspec-layout", "tmuxspec-parse", "tmuxspec-find", "tmuxspec-options", "tmuxspec-env", "tmuxspec-buffers", "tmuxspec-format", "tmuxspec-server", "tmuxspec-keys"]
+
+[[lean_lib]]
+name = "Tmuxspec"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_exe]]
+name = "tmuxspec-layout"
+root = "Main"
+
+[[lean_exe]]
+name = "tmuxspec-parse"
+root = "ParseMain"
+
+[[lean_exe]]
+name = "tmuxspec-find"
+root = "FindMain"
+
+[[lean_exe]]
+name = "tmuxspec-options"
+root = "OptionsMain"
+
+[[lean_exe]]
+name = "tmuxspec-env"
+root = "EnvMain"
+
+[[lean_exe]]
+name = "tmuxspec-buffers"
+root = "BuffersMain"
+
+[[lean_exe]]
+name = "tmuxspec-format"
+root = "FormatMain"
+
+[[lean_exe]]
+name = "tmuxspec-server"
+root = "ServerMain"
+
+[[lean_exe]]
+name = "tmuxspec-keys"
+root = "KeysMain"
+
+[[lean_exe]]
+name = "tmuxspec-replay-access"
+root = "ReplayAccessMain"
+
+[[lean_exe]]
+name = "tmuxspec-replay-groups"
+root = "ReplayGroupsMain"
+
+[[lean_exe]]
+name = "tmuxspec-replay-sizes"
+root = "ReplaySizesMain"

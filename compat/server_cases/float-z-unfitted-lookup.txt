@@ -1,0 +1,14 @@
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+set -gw pane-scrollbars-style width=4
+new-pane -d -B none -x 2 -y 4 -X 78 -Y 0 -t %0 cat -
+new-pane -dZ -B none -x 10 -y 4 -t %0 cat -
+select-pane -t %1
+select-pane -t %2
+display-message -p -t %2 '#{pane_left},#{pane_right},#{pane_width}'
+select-pane -D
+display-message -p '#{pane_id}'
+select-pane -DZ
+display-message -p '#{pane_id}'
+display-message -pt '{down-of}' '#{pane_id}'
+display-message -p -t %2 '#{pane_left},#{pane_right},#{pane_width}'

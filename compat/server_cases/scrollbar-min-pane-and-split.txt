@@ -1,0 +1,29 @@
+split-window -dh -t %0 cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars on
+resize-pane -t %0 -x 1
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_width}x#{pane_height}'
+new-pane -d -t %0 cat -
+resize-pane -t %0 -x 10
+resize-pane -t %0 -x 1
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_width}x#{pane_height}'
+set -w -t @0 pane-border-status top
+resize-window -x 3 -y 2 -t @0
+display-message -p -t @0 '#{window_width}x#{window_height}'
+new-window -d cat -
+split-window -dv -t @1 cat -
+set -w -t @1 pane-border-status top
+resize-window -x 2 -y 2 -t @1
+display-message -p -t @1 '#{window_width}x#{window_height}'
+new-window -d cat -
+set -w -t @2 pane-scrollbars-style width=2,pad=2
+resize-window -x 5 -t @2
+split-window -dh -t @2 cat -
+display-message -p -t @2 '#{window_panes}'
+split-window -dfh -t @2 cat -
+display-message -p -t @2 '#{window_panes}'
+new-pane -d -t @2 cat -
+split-window -dh -t %5 cat -
+display-message -p -t @2 '#{window_panes}'
+split-window -dfh -t %5 cat -
+display-message -p -t @2 '#{window_panes}'

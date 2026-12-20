@@ -1,0 +1,13 @@
+split-window -dh -t %0 cat -
+set -gw pane-scrollbars-style width=1,pad=1
+set -gw pane-scrollbars on
+resize-window -x 3 -t @0
+display-message -p -t @0 '#{window_width}x#{window_height}'
+new-window -d cat -
+split-window -dv -t @1 cat -
+resize-window -x 2 -y 2 -t @1
+display-message -p -t @1 '#{window_width}x#{window_height}'
+list-panes -t @1 -F '#{pane_id}:#{pane_width}x#{pane_height}'
+new-window -d cat -
+resize-window -x 2 -y 2 -t @2
+display-message -p -t @2 '#{window_width}x#{window_height}'

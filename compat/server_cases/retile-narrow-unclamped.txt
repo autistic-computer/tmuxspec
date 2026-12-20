@@ -1,0 +1,10 @@
+split-window -h cat -
+split-window -t %1 -v cat -
+split-window -t %1 -h cat -
+select-pane -t %0
+new-pane -d cat -
+kill-pane -t %0
+resize-window -x 3 -y 5
+list-panes -F '#{pane_id} #{pane_width}x#{pane_height} #{pane_left},#{pane_top}'
+join-pane -s %4 -t %4
+list-panes -F '#{pane_id} #{pane_width}x#{pane_height} #{pane_left},#{pane_top}'

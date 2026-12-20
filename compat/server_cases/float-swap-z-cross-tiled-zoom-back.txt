@@ -1,0 +1,19 @@
+split-window -dh -t %0 cat -
+new-pane -d -t %0 cat -
+new-window -d cat -
+split-window -dh -t %3 cat -
+resize-pane -Z -t %3
+set-hook -g pane-resized "set-option -gaF @log 'R#{hook_pane}:#{hook_old_width}x#{hook_old_height}>#{hook_width}x#{hook_height} '"
+set-hook -g window-layout-changed "set-option -gaF @log 'L#{hook_window} '"
+set-hook -g window-pane-changed "set-option -gaF @log 'P#{hook_window}#{hook_pane} '"
+set-hook -g window-zoomed "set-option -gaF @log 'Z#{hook_window} '"
+set-hook -g window-unzoomed "set-option -gaF @log 'U#{hook_window} '"
+set-hook -g pane-moved "set-option -gaF @log 'M#{hook_pane} '"
+swap-pane -Z -s %3 -t %0
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'
+list-panes -t @1 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'
+swap-pane -s %0 -t %3
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'
+list-panes -t @1 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'

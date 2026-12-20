@@ -1,0 +1,20 @@
+split-window -dh -t %0 cat -
+set -gw pane-scrollbars-style width=2
+set -gw pane-scrollbars off
+resize-window -x 3 -t @0
+display-message -p '#{window_width}'
+resize-window -x 80 -t @0
+set -gw pane-scrollbars modal
+resize-window -x 3 -t @0
+display-message -p '#{window_width}'
+resize-window -x 80 -t @0
+set -gw pane-scrollbars auto-hide
+resize-window -x 3 -t @0
+display-message -p '#{window_width}'
+resize-window -x 80 -t @0
+set -gw pane-scrollbars on
+resize-window -x 3 -t @0
+display-message -p '#{window_width}'
+set -gw pane-scrollbars-style width=1
+resize-window -x 3 -t @0
+display-message -p '#{window_width}'

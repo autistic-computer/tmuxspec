@@ -1,0 +1,10 @@
+split-window -dh -t %0 cat -
+new-pane -d -t %0 cat -
+resize-pane -Z -t %0
+set-hook -g pane-resized "set-option -gaF @log '#{hook_pane}:#{hook_old_width}>#{hook_width} '"
+swap-pane -Z -s %0 -t %1
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'
+rotate-window -Z -t @0
+show-options -gv @log
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height} #{pane_flags}'

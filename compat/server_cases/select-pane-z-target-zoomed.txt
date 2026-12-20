@@ -1,0 +1,6 @@
+split-window -dh -l 50 -t %0 cat -
+split-window -dh -l 20 -t %1 cat -
+resize-pane -Z -t %0
+select-pane -RZ -t '{right-of}'
+list-panes -t @0 -F '#{pane_id}:#{pane_left},#{pane_top},#{pane_width}x#{pane_height}'
+display-message -p -t @0 '#{window_zoomed_flag}:#{pane_id}'

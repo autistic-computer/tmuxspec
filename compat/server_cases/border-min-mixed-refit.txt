@@ -1,0 +1,8 @@
+split-window -dv cat -
+new-pane -d cat -
+set -w pane-border-status top
+resize-window -y 2
+display-message -p '#{window_width}x#{window_height}'
+list-panes -F '#{pane_id} #{pane_height}'
+select-layout even-vertical
+display-message -p '#{window_width}x#{window_height}'
